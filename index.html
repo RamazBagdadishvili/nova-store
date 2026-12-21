@@ -2829,8 +2829,13 @@
       transition: background-color 0.14s ease;
     }
 
-    .qty-btn:hover {
+    .qty-btn:hover:not(:disabled) {
       background: var(--bg-surface);
+    }
+
+    .qty-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
     }
 
     .qty-val {
@@ -3508,6 +3513,7 @@
     }
 
     .toast.success .toast-icon { color: #34d399; }
+    .toast.warning .toast-icon { color: #fbbf24; }
     .toast.error .toast-icon { color: #f87171; }
 
     .toast.leaving {
@@ -4253,10 +4259,12 @@
       const px = (id, w = 900) =>
         `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
 
-      const FREE_SHIPPING_THRESHOLD = 1500;
-      const SHIPPING_FEE = 15;
+      const TETRI_PER_GEL = 100;
+      const FREE_SHIPPING_THRESHOLD_TETRI = 1500 * TETRI_PER_GEL;
+      const SHIPPING_FEE_TETRI = 15 * TETRI_PER_GEL;
       const PROMO_CODE_VALID = 'NOVA20';
-      const PROMO_DISCOUNT_RATE = 0.2;
+      const PROMO_DISCOUNT_PCT = 20;
+      const MAX_ITEM_QTY = 20;
 
       const CATEGORIES = [
         { id: 'smartphones', name: 'Smartphones', icon: 'smartphone' },
@@ -5144,24 +5152,64 @@
         searchFocusIdx: -1
       };
 
-      // Validate loaded cart against existing products
+      // Validate loaded cart strictly against products, variants, and MAX_ITEM_QTY
       const productById = (id) => PRODUCTS.find((p) => p.id === id);
-      state.cart = Array.isArray(state.cart)
-        ? state.cart.filter((item) => item && productById(item.id) && item.qty > 0)
-        : [];
+
+      function sanitizeStoredCart(rawCart) {
+        if (!Array.isArray(rawCart)) return [];
+        const merged = new Map();
+        rawCart.forEach((entry) => {
+          if (!entry || typeof entry !== 'object') return;
+          const p = productById(entry.id);
+          if (!p) return;
+          const qtyNum = Number(entry.qty);
+          if (!Number.isFinite(qtyNum) || qtyNum < 1) return;
+          const cleanQty = Math.min(MAX_ITEM_QTY, Math.floor(qtyNum));
+          const variant = typeof entry.variant === 'string' && p.variants.includes(entry.variant)
+            ? entry.variant
+            : p.variants[0];
+          const key = `${p.id}::${variant}`;
+          const prev = merged.get(key);
+          if (prev) {
+            prev.qty = Math.min(MAX_ITEM_QTY, prev.qty + cleanQty);
+          } else {
+            merged.set(key, { id: p.id, variant, qty: cleanQty });
+          }
+        });
+        return Array.from(merged.values());
+      }
+
+      const rawCartSnapshot = JSON.stringify(state.cart);
+      state.cart = sanitizeStoredCart(state.cart);
+      if (JSON.stringify(state.cart) !== rawCartSnapshot) {
+        storage.set('nova_cart', state.cart);
+      }
       state.wishlist = Array.isArray(state.wishlist)
-        ? state.wishlist.filter((id) => Boolean(productById(id)))
+        ? Array.from(new Set(state.wishlist.filter((id) => Boolean(productById(id)))))
         : [];
       if (state.promo !== PROMO_CODE_VALID) state.promo = null;
 
       /* ===================================================================
-         HELPERS
+         HELPERS (Integer Tetri Currency Arithmetic: 1 GEL = 100 tetri)
       =================================================================== */
       const $ = (sel, ctx = document) => ctx.querySelector(sel);
       const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
-      const formatGEL = (amount) =>
-        `${Math.round(amount).toLocaleString('en-US')} ₾`;
+      const gelToTetri = (gel) => Math.round(Number(gel) * TETRI_PER_GEL);
+
+      const formatTetri = (tetri) => {
+        const safeTetri = Math.round(Number(tetri) || 0);
+        const absTetri = Math.abs(safeTetri);
+        const whole = Math.floor(absTetri / TETRI_PER_GEL);
+        const frac = absTetri % TETRI_PER_GEL;
+        const sign = safeTetri < 0 ? '−' : '';
+        const wholeStr = whole.toLocaleString('en-US');
+        return frac === 0
+          ? `${sign}${wholeStr} ₾`
+          : `${sign}${wholeStr}.${String(frac).padStart(2, '0')} ₾`;
+      };
+
+      const formatGEL = (amount) => formatTetri(gelToTetri(amount));
 
       const esc = (str) =>
         String(str).replace(/[&<>"']/g, (m) => ({
@@ -5177,16 +5225,65 @@
       function persistPromo() { storage.set('nova_promo', state.promo); }
 
       function getCartTotals() {
-        const subtotal = state.cart.reduce((sum, item) => {
+        const subtotalTetri = state.cart.reduce((sum, item) => {
           const p = productById(item.id);
-          return p ? sum + p.price * item.qty : sum;
+          return p ? sum + gelToTetri(p.price) * item.qty : sum;
         }, 0);
         const count = state.cart.reduce((sum, item) => sum + item.qty, 0);
-        const discount = state.promo === PROMO_CODE_VALID ? Math.round(subtotal * PROMO_DISCOUNT_RATE) : 0;
-        const discountedSubtotal = Math.max(0, subtotal - discount);
-        const shipping = subtotal === 0 ? 0 : (discountedSubtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE);
-        const total = discountedSubtotal + shipping;
-        return { subtotal, count, discount, discountedSubtotal, shipping, total };
+        const promoActive = state.promo === PROMO_CODE_VALID;
+        const discountTetri = promoActive
+          ? Math.round((subtotalTetri * PROMO_DISCOUNT_PCT) / 100)
+          : 0;
+        const discountedSubtotalTetri = Math.max(0, subtotalTetri - discountTetri);
+        const shippingTetri = subtotalTetri === 0
+          ? 0
+          : (discountedSubtotalTetri >= FREE_SHIPPING_THRESHOLD_TETRI ? 0 : SHIPPING_FEE_TETRI);
+        const totalTetri = discountedSubtotalTetri + shippingTetri;
+
+        const remainingDiscountedTetri = Math.max(0, FREE_SHIPPING_THRESHOLD_TETRI - discountedSubtotalTetri);
+        let remainingOriginalTetri = 0;
+        if (remainingDiscountedTetri > 0) {
+          if (promoActive) {
+            const keepPct = 100 - PROMO_DISCOUNT_PCT;
+            remainingOriginalTetri = Math.floor((remainingDiscountedTetri * 100 + keepPct - 1) / keepPct);
+            const afterDiscount = (sub) => sub - Math.round((sub * PROMO_DISCOUNT_PCT) / 100);
+            while (afterDiscount(subtotalTetri + remainingOriginalTetri) < FREE_SHIPPING_THRESHOLD_TETRI) {
+              remainingOriginalTetri += 1;
+            }
+            while (
+              remainingOriginalTetri > 0 &&
+              afterDiscount(subtotalTetri + remainingOriginalTetri - 1) >= FREE_SHIPPING_THRESHOLD_TETRI
+            ) {
+              remainingOriginalTetri -= 1;
+            }
+          } else {
+            remainingOriginalTetri = remainingDiscountedTetri;
+          }
+        }
+
+        const freeShippingProgressPct = Math.min(
+          100,
+          (discountedSubtotalTetri / FREE_SHIPPING_THRESHOLD_TETRI) * 100
+        );
+
+        return {
+          subtotalTetri,
+          discountTetri,
+          discountedSubtotalTetri,
+          shippingTetri,
+          totalTetri,
+          remainingDiscountedTetri,
+          remainingOriginalTetri,
+          freeShippingProgressPct,
+          count,
+          promoActive,
+          // Compatibility numeric GEL fields
+          subtotal: subtotalTetri / TETRI_PER_GEL,
+          discount: discountTetri / TETRI_PER_GEL,
+          discountedSubtotal: discountedSubtotalTetri / TETRI_PER_GEL,
+          shipping: shippingTetri / TETRI_PER_GEL,
+          total: totalTetri / TETRI_PER_GEL
+        };
       }
 
       /* ===================================================================
@@ -5196,7 +5293,7 @@
         const region = $('#toast-region');
         const el = document.createElement('div');
         el.className = `toast ${type}`;
-        const icon = type === 'success' ? ICONS.check : type === 'error' ? ICONS.alert : ICONS.info;
+        const icon = type === 'success' ? ICONS.check : (type === 'error' || type === 'warning') ? ICONS.alert : ICONS.info;
         el.innerHTML = `<span class="toast-icon">${icon}</span><span>${esc(message)}</span>`;
         region.appendChild(el);
         const remove = () => {
@@ -5385,17 +5482,34 @@
       /* ===================================================================
          FILTERING, SORTING & RENDERING SECTIONS
       =================================================================== */
-      function getFilteredProducts() {
-        const q = state.search.trim().toLowerCase();
-        let list = PRODUCTS.filter((p) => {
+      function getSearchableText(p) {
+        const specsText = p.specs
+          ? Object.entries(p.specs).map(([k, v]) => `${k} ${v}`).join(' ')
+          : '';
+        return `${p.name} ${p.brand} ${p.category} ${p.shortDesc} ${p.specsLine} ${specsText}`.toLowerCase();
+      }
+
+      function matchesSearchQuery(p, rawQuery) {
+        const trimmed = String(rawQuery || '').trim().toLowerCase();
+        if (!trimmed) return true;
+        const terms = trimmed.split(/\s+/).filter(Boolean);
+        const haystack = getSearchableText(p);
+        return terms.every((term) => {
+          if (term.length <= 2 && /^[a-z0-9]+$/.test(term)) {
+            const re = new RegExp(`(?:^|[^a-z0-9])${term}(?:$|[^a-z0-9])`);
+            return re.test(haystack);
+          }
+          return haystack.includes(term);
+        });
+      }
+
+      function getFilteredProducts(overrideQuery) {
+        const query = overrideQuery !== undefined ? overrideQuery : state.search;
+        const list = PRODUCTS.filter((p) => {
           if (state.category !== 'all' && p.category !== state.category) return false;
           if (state.brands.size > 0 && !state.brands.has(p.brand)) return false;
           if (p.price < state.priceMin || p.price > state.priceMax) return false;
-          if (q) {
-            const hay = `${p.name} ${p.brand} ${p.category} ${p.shortDesc} ${p.specsLine}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          return true;
+          return matchesSearchQuery(p, query);
         });
 
         switch (state.sort) {
@@ -5495,12 +5609,11 @@
         state.sort = 'popular';
         $('#header-search').value = '';
         $('#mobile-search-input').value = '';
-        $('#header-search-clear').classList.remove('visible');
-        $('#mobile-search-clear').classList.remove('visible');
         $('#sort-select').value = 'popular';
         renderCategoryControls();
         renderBrandLists();
         syncPriceUI();
+        syncSearchViews(false);
         renderCatalog();
         showToast('All catalog filters reset', 'info');
       }
@@ -5559,20 +5672,51 @@
       /* ===================================================================
          CART & WISHLIST ACTIONS
       =================================================================== */
-      function addToCart(productId, qty = 1, variant = null, sourceBtn = null) {
+      function addToCart(productId, qty = 1, variant = null, sourceBtn = null, options = {}) {
+        const silent = Boolean(options.silent);
         const p = productById(productId);
-        if (!p) return;
-        const chosenVariant = variant || p.variants[0];
-        const existing = state.cart.find((item) => item.id === productId && item.variant === chosenVariant);
-        if (existing) {
-          existing.qty = Math.min(20, existing.qty + qty);
-        } else {
-          state.cart.push({ id: productId, variant: chosenVariant, qty: Math.min(20, qty) });
+        if (!p) return { ok: false, added: 0, atLimit: false };
+
+        const qtyNum = Number(qty);
+        if (!Number.isInteger(qtyNum) || qtyNum <= 0) {
+          if (!silent) showToast('Quantity must be a positive whole number', 'error');
+          return { ok: false, added: 0, atLimit: false };
         }
+
+        const chosenVariant = typeof variant === 'string' && p.variants.includes(variant)
+          ? variant
+          : p.variants[0];
+        const existing = state.cart.find((item) => item.id === productId && item.variant === chosenVariant);
+        const currentQty = existing ? existing.qty : 0;
+
+        if (currentQty >= MAX_ITEM_QTY) {
+          if (!silent) {
+            showToast(`Maximum quantity of ${MAX_ITEM_QTY} reached for ${p.name} (${chosenVariant})`, 'warning');
+          }
+          return { ok: false, added: 0, atLimit: true };
+        }
+
+        const allowedAdd = Math.min(qtyNum, MAX_ITEM_QTY - currentQty);
+        const newQty = currentQty + allowedAdd;
+
+        if (existing) {
+          existing.qty = newQty;
+        } else {
+          state.cart.push({ id: productId, variant: chosenVariant, qty: newQty });
+        }
+
         persistCart();
         updateBadges();
         renderCartDrawer();
-        showToast(`${p.name} added to cart`, 'success');
+
+        const capped = allowedAdd < qtyNum;
+        if (!silent) {
+          if (capped) {
+            showToast(`Added ${allowedAdd} × ${p.name} (limit of ${MAX_ITEM_QTY} per variant reached)`, 'warning');
+          } else {
+            showToast(allowedAdd > 1 ? `${allowedAdd} × ${p.name} added to cart` : `${p.name} added to cart`, 'success');
+          }
+        }
 
         if (sourceBtn) {
           const origHTML = sourceBtn.innerHTML;
@@ -5583,20 +5727,47 @@
             sourceBtn.innerHTML = origHTML;
           }, 1100);
         }
+        return { ok: true, added: allowedAdd, capped, atLimit: newQty >= MAX_ITEM_QTY };
       }
 
       function updateCartQty(index, delta) {
         const item = state.cart[index];
         if (!item) return;
-        item.qty += delta;
-        if (item.qty <= 0) {
-          const p = productById(item.id);
+        const deltaInt = Number(delta);
+        if (!Number.isInteger(deltaInt) || deltaInt === 0) return;
+
+        const p = productById(item.id);
+        if (deltaInt > 0 && item.qty >= MAX_ITEM_QTY) {
+          showToast(`Maximum quantity of ${MAX_ITEM_QTY} per variant reached`, 'warning');
+          return;
+        }
+
+        const nextQty = item.qty + deltaInt;
+        const focusAttr = deltaInt > 0 ? `data-cart-inc="${index}"` : `data-cart-dec="${index}"`;
+
+        if (nextQty <= 0) {
           state.cart.splice(index, 1);
           if (p) showToast(`Removed ${p.name} from cart`, 'info');
+        } else if (nextQty > MAX_ITEM_QTY) {
+          item.qty = MAX_ITEM_QTY;
+          showToast(`Maximum quantity of ${MAX_ITEM_QTY} per variant reached`, 'warning');
+        } else {
+          item.qty = nextQty;
         }
+
         persistCart();
         updateBadges();
         renderCartDrawer();
+
+        if (nextQty > 0) {
+          const restore = $(`button[${focusAttr}]`, $('#cart-drawer-body'));
+          if (restore && !restore.disabled) {
+            restore.focus({ preventScroll: true });
+          } else {
+            const alt = $(`button[data-cart-dec="${index}"]`, $('#cart-drawer-body'));
+            if (alt) alt.focus({ preventScroll: true });
+          }
+        }
       }
 
       function removeCartItem(index) {
@@ -5652,20 +5823,33 @@
           return;
         }
 
-        const { subtotal, discount, discountedSubtotal, shipping, total } = getCartTotals();
-        const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - discountedSubtotal);
-        const fillPct = Math.min(100, (discountedSubtotal / FREE_SHIPPING_THRESHOLD) * 100);
+        const {
+          subtotalTetri,
+          discountTetri,
+          shippingTetri,
+          totalTetri,
+          remainingDiscountedTetri,
+          remainingOriginalTetri,
+          freeShippingProgressPct,
+          promoActive
+        } = getCartTotals();
+
+        const freeShipMessage = remainingDiscountedTetri === 0
+          ? 'You unlocked complimentary delivery across Georgia.'
+          : promoActive
+            ? `Add <strong class="tabular">${formatTetri(remainingOriginalTetri)}</strong> more (before ${PROMO_CODE_VALID} discount) for free delivery.`
+            : `Add <strong class="tabular">${formatTetri(remainingOriginalTetri)}</strong> more for free delivery.`;
 
         body.innerHTML = `
           <div class="free-ship-bar">
-            <span>${remaining === 0
-              ? 'You unlocked complimentary delivery across Georgia.'
-              : `Add <strong class="tabular">${formatGEL(remaining)}</strong> more for free delivery.`}</span>
-            <div class="free-ship-track"><div class="free-ship-fill" style="width:${fillPct}%;"></div></div>
+            <span>${freeShipMessage}</span>
+            <div class="free-ship-track"><div class="free-ship-fill" style="width:${freeShippingProgressPct}%;"></div></div>
           </div>
           ${state.cart.map((item, idx) => {
             const p = productById(item.id);
             if (!p) return '';
+            const lineTetri = gelToTetri(p.price) * item.qty;
+            const atMax = item.qty >= MAX_ITEM_QTY;
             return `
               <div class="cart-item">
                 <img class="cart-item-img" src="${esc(p.images[0])}" alt="${esc(p.name)}" data-fallback-cat="${esc(p.category)}" data-fallback-label="${esc(p.name)}" />
@@ -5673,7 +5857,7 @@
                   <div class="cart-item-top">
                     <div style="min-width:0;">
                       <div class="cart-item-name">${esc(p.name)}</div>
-                      <div class="cart-item-variant">${esc(item.variant)}</div>
+                      <div class="cart-item-variant">${esc(item.variant)}${atMax ? ` · Max ${MAX_ITEM_QTY}` : ''}</div>
                     </div>
                     <button type="button" class="cart-item-remove" data-cart-remove="${idx}" aria-label="Remove ${esc(p.name)}">${ICONS.trash}</button>
                   </div>
@@ -5681,9 +5865,9 @@
                     <div class="qty-stepper" aria-label="Quantity selector">
                       <button type="button" class="qty-btn" data-cart-dec="${idx}" aria-label="Decrease quantity">${ICONS.minus}</button>
                       <span class="qty-val tabular">${item.qty}</span>
-                      <button type="button" class="qty-btn" data-cart-inc="${idx}" aria-label="Increase quantity">${ICONS.plus}</button>
+                      <button type="button" class="qty-btn" data-cart-inc="${idx}" aria-label="${atMax ? `Maximum quantity of ${MAX_ITEM_QTY} reached` : 'Increase quantity'}" ${atMax ? 'disabled aria-disabled="true"' : ''}>${ICONS.plus}</button>
                     </div>
-                    <span class="tabular" style="font-weight:700;font-size:14px;">${formatGEL(p.price * item.qty)}</span>
+                    <span class="tabular" style="font-weight:700;font-size:14px;">${formatTetri(lineTetri)}</span>
                   </div>
                 </div>
               </div>
@@ -5692,9 +5876,9 @@
         `;
 
         foot.innerHTML = `
-          ${state.promo === PROMO_CODE_VALID ? `
+          ${promoActive ? `
             <div class="promo-active-pill">
-              <span>${ICONS.check} Code NOVA20 applied (-20%)</span>
+              <span>${ICONS.check} Code ${PROMO_CODE_VALID} applied (-${PROMO_DISCOUNT_PCT}%)</span>
               <button type="button" id="btn-remove-promo" style="color:inherit;text-decoration:underline;font-size:11.5px;">Remove</button>
             </div>
           ` : `
@@ -5706,10 +5890,10 @@
             <span class="field-error" id="cart-promo-error" role="alert" style="margin-top:-6px;margin-bottom:8px;"></span>
           `}
           <div class="summary-lines tabular">
-            <div class="summary-line"><span>Subtotal</span><span>${formatGEL(subtotal)}</span></div>
-            ${discount > 0 ? `<div class="summary-line discount"><span>Discount (NOVA20)</span><span>−${formatGEL(discount)}</span></div>` : ''}
-            <div class="summary-line"><span>Delivery</span><span>${shipping === 0 ? 'Free' : formatGEL(shipping)}</span></div>
-            <div class="summary-line total"><span>Total</span><span>${formatGEL(total)}</span></div>
+            <div class="summary-line"><span>Subtotal</span><span>${formatTetri(subtotalTetri)}</span></div>
+            ${discountTetri > 0 ? `<div class="summary-line discount"><span>Discount (${PROMO_CODE_VALID})</span><span>−${formatTetri(discountTetri)}</span></div>` : ''}
+            <div class="summary-line"><span>Delivery</span><span>${shippingTetri === 0 ? 'Free' : formatTetri(shippingTetri)}</span></div>
+            <div class="summary-line total"><span>Total</span><span>${formatTetri(totalTetri)}</span></div>
           </div>
           <button type="button" class="btn btn-accent btn-lg btn-block" id="btn-proceed-checkout">Proceed to Checkout</button>
         `;
@@ -5723,9 +5907,9 @@
               state.promo = PROMO_CODE_VALID;
               persistPromo();
               renderCartDrawer();
-              showToast('Promo code NOVA20 applied — 20% off!', 'success');
+              showToast(`Promo code ${PROMO_CODE_VALID} applied — ${PROMO_DISCOUNT_PCT}% off!`, 'success');
             } else {
-              $('#cart-promo-error').textContent = code ? `Code "${code}" is invalid. Try NOVA20.` : 'Please enter a discount code.';
+              $('#cart-promo-error').textContent = code ? `Code "${code}" is invalid. Try ${PROMO_CODE_VALID}.` : 'Please enter a discount code.';
               $('#cart-promo-input').classList.add('invalid');
             }
           });
@@ -5799,7 +5983,20 @@
           showToast('Wishlist cleared', 'info');
         });
         $('#btn-wish-add-all').addEventListener('click', () => {
-          state.wishlist.forEach((id) => addToCart(id, 1));
+          let addedCount = 0;
+          let limitCount = 0;
+          state.wishlist.forEach((id) => {
+            const res = addToCart(id, 1, null, null, { silent: true });
+            if (res.added > 0) addedCount += res.added;
+            else if (res.atLimit) limitCount += 1;
+          });
+          if (addedCount > 0 && limitCount > 0) {
+            showToast(`Added ${addedCount} item${addedCount === 1 ? '' : 's'} (${limitCount} already at max ${MAX_ITEM_QTY})`, 'warning');
+          } else if (addedCount > 0) {
+            showToast(`Added ${addedCount} saved item${addedCount === 1 ? '' : 's'} to cart`, 'success');
+          } else if (limitCount > 0) {
+            showToast(`All saved items are already at the maximum limit of ${MAX_ITEM_QTY}`, 'warning');
+          }
           openOverlay('cart-drawer');
         });
       }
@@ -5919,7 +6116,7 @@
 
               <div class="detail-buy-row">
                 <div class="qty-stepper" aria-label="Product quantity">
-                  <button type="button" class="qty-btn" id="detail-qty-dec" style="width:38px;height:44px;" aria-label="Decrease quantity">${ICONS.minus}</button>
+                  <button type="button" class="qty-btn" id="detail-qty-dec" style="width:38px;height:44px;" aria-label="Decrease quantity" disabled aria-disabled="true">${ICONS.minus}</button>
                   <span class="qty-val tabular" id="detail-qty-val" style="min-width:34px;">1</span>
                   <button type="button" class="qty-btn" id="detail-qty-inc" style="width:38px;height:44px;" aria-label="Increase quantity">${ICONS.plus}</button>
                 </div>
@@ -5978,13 +6175,34 @@
           });
         });
 
+        const syncDetailQtyUI = () => {
+          const dec = $('#detail-qty-dec');
+          const inc = $('#detail-qty-inc');
+          $('#detail-qty-val').textContent = state.detailQty;
+          const atMin = state.detailQty <= 1;
+          const atMax = state.detailQty >= MAX_ITEM_QTY;
+          dec.disabled = atMin;
+          dec.setAttribute('aria-disabled', String(atMin));
+          inc.disabled = atMax;
+          inc.setAttribute('aria-disabled', String(atMax));
+          inc.setAttribute('aria-label', atMax ? `Maximum quantity of ${MAX_ITEM_QTY} reached` : 'Increase quantity');
+        };
+        syncDetailQtyUI();
+
         $('#detail-qty-dec').addEventListener('click', () => {
           state.detailQty = Math.max(1, state.detailQty - 1);
-          $('#detail-qty-val').textContent = state.detailQty;
+          syncDetailQtyUI();
         });
         $('#detail-qty-inc').addEventListener('click', () => {
-          state.detailQty = Math.min(20, state.detailQty + 1);
-          $('#detail-qty-val').textContent = state.detailQty;
+          if (state.detailQty >= MAX_ITEM_QTY) {
+            showToast(`Maximum quantity of ${MAX_ITEM_QTY} per variant reached`, 'warning');
+            return;
+          }
+          state.detailQty = Math.min(MAX_ITEM_QTY, state.detailQty + 1);
+          syncDetailQtyUI();
+          if (state.detailQty === MAX_ITEM_QTY) {
+            showToast(`Maximum quantity of ${MAX_ITEM_QTY} per variant selected`, 'warning');
+          }
         });
         $('#detail-add-btn').addEventListener('click', () => {
           addToCart(p.id, state.detailQty, state.detailVariant);
@@ -6003,7 +6221,13 @@
           showToast('Add a product before checking out', 'info');
           return;
         }
-        const { subtotal, discount, shipping, total } = getCartTotals();
+        const {
+          subtotalTetri,
+          discountTetri,
+          shippingTetri,
+          totalTetri,
+          promoActive
+        } = getCartTotals();
         state.paymentMethod = 'card';
 
         $('#checkout-modal-body').innerHTML = `
@@ -6086,7 +6310,7 @@
               </div>
 
               <button type="submit" class="btn btn-accent btn-lg btn-block" style="margin-top:8px;">
-                Confirm Simulated Order · ${formatGEL(total)}
+                Confirm Simulated Order · ${formatTetri(totalTetri)}
               </button>
             </form>
 
@@ -6102,18 +6326,18 @@
                         <div class="checkout-mini-name">${esc(p.name)}</div>
                         <div class="checkout-mini-qty">${esc(item.variant)} × ${item.qty}</div>
                       </div>
-                      <span class="tabular" style="font-weight:600;white-space:nowrap;">${formatGEL(p.price * item.qty)}</span>
+                      <span class="tabular" style="font-weight:600;white-space:nowrap;">${formatTetri(gelToTetri(p.price) * item.qty)}</span>
                     </div>
                   `;
                 }).join('')}
               </div>
               <div class="summary-lines tabular">
-                <div class="summary-line"><span>Subtotal</span><span>${formatGEL(subtotal)}</span></div>
-                ${discount > 0 ? `<div class="summary-line discount"><span>Promo (NOVA20)</span><span>−${formatGEL(discount)}</span></div>` : ''}
-                <div class="summary-line"><span>Delivery</span><span>${shipping === 0 ? 'Free' : formatGEL(shipping)}</span></div>
-                <div class="summary-line total"><span>Total Due</span><span>${formatGEL(total)}</span></div>
+                <div class="summary-line"><span>Subtotal</span><span>${formatTetri(subtotalTetri)}</span></div>
+                ${discountTetri > 0 ? `<div class="summary-line discount"><span>Promo (${PROMO_CODE_VALID})</span><span>−${formatTetri(discountTetri)}</span></div>` : ''}
+                <div class="summary-line"><span>Delivery</span><span>${shippingTetri === 0 ? 'Free' : formatTetri(shippingTetri)}</span></div>
+                <div class="summary-line total"><span>Total Due</span><span>${formatTetri(totalTetri)}</span></div>
               </div>
-              ${state.promo ? `<p style="font-size:12px;color:var(--success);margin-top:8px;">20% promo code applied automatically.</p>` : `<p style="font-size:12px;color:var(--text-muted);margin-top:8px;">Tip: Close checkout and apply code <strong>NOVA20</strong> in your cart for 20% off.</p>`}
+              ${promoActive ? `<p style="font-size:12px;color:var(--success);margin-top:8px;">${PROMO_DISCOUNT_PCT}% promo code applied automatically.</p>` : `<p style="font-size:12px;color:var(--text-muted);margin-top:8px;">Tip: Close checkout and apply code <strong>${PROMO_CODE_VALID}</strong> in your cart for ${PROMO_DISCOUNT_PCT}% off.</p>`}
             </div>
           </div>
         `;
@@ -6191,11 +6415,15 @@
             return;
           }
 
+          const finalTotals = getCartTotals();
+          if (finalTotals.count === 0) {
+            showToast('Your cart is empty', 'info');
+            closeAllOverlays();
+            return;
+          }
+
           const orderId = `NV-2026-${Math.floor(1000 + Math.random() * 9000)}`;
           const eta = city === 'Tbilisi' || city === 'Rustavi' ? 'Today before 21:00' : '1–3 business days';
-          const snapshotTotal = total;
-          const snapshotDiscount = discount;
-          const snapshotCount = state.cart.reduce((s, i) => s + i.qty, 0);
 
           // Clear cart cleanly after simulated purchase
           state.cart = [];
@@ -6214,11 +6442,13 @@
               <p style="font-size:14px;color:var(--text-secondary);">Thank you, ${esc(name)}. Your simulated order receipt has been generated locally.</p>
               <div class="order-code-card tabular">
                 <div class="summary-line"><span>Order Number</span><strong style="color:var(--text);">${orderId}</strong></div>
-                <div class="summary-line"><span>Items</span><span>${snapshotCount}</span></div>
+                <div class="summary-line"><span>Items</span><span>${finalTotals.count}</span></div>
                 <div class="summary-line"><span>Destination</span><span>${esc(city)}, ${esc(address)}</span></div>
                 <div class="summary-line"><span>Estimated Delivery</span><span>${eta}</span></div>
-                ${snapshotDiscount > 0 ? `<div class="summary-line discount"><span>NOVA20 Savings</span><span>−${formatGEL(snapshotDiscount)}</span></div>` : ''}
-                <div class="summary-line total" style="font-size:15px;"><span>Total Simulated</span><span>${formatGEL(snapshotTotal)}</span></div>
+                <div class="summary-line"><span>Subtotal</span><span>${formatTetri(finalTotals.subtotalTetri)}</span></div>
+                ${finalTotals.discountTetri > 0 ? `<div class="summary-line discount"><span>${PROMO_CODE_VALID} Savings</span><span>−${formatTetri(finalTotals.discountTetri)}</span></div>` : ''}
+                <div class="summary-line"><span>Delivery</span><span>${finalTotals.shippingTetri === 0 ? 'Free' : formatTetri(finalTotals.shippingTetri)}</span></div>
+                <div class="summary-line total" style="font-size:15px;"><span>Total Simulated</span><span>${formatTetri(finalTotals.totalTetri)}</span></div>
               </div>
               <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
                 <button type="button" class="btn btn-outline" id="btn-copy-order">Copy Order ID</button>
@@ -6255,12 +6485,69 @@
       /* ===================================================================
          LIVE SEARCH (Desktop Dropdown + Mobile Panel)
       =================================================================== */
-      function matchProducts(q) {
-        const s = q.trim().toLowerCase();
-        if (!s) return [];
-        return PRODUCTS.filter((p) =>
-          `${p.name} ${p.brand} ${p.category} ${p.shortDesc}`.toLowerCase().includes(s)
-        );
+      function closeSearchDropdown() {
+        const dd = $('#search-dropdown');
+        const input = $('#header-search');
+        dd.classList.remove('open');
+        input.setAttribute('aria-expanded', 'false');
+        input.removeAttribute('aria-activedescendant');
+        state.searchFocusIdx = -1;
+        $$('.search-result-item', dd).forEach((el) => {
+          el.classList.remove('focused');
+          el.setAttribute('aria-selected', 'false');
+        });
+      }
+
+      function updateSearchHighlight(nextIdx) {
+        const dd = $('#search-dropdown');
+        const input = $('#header-search');
+        const items = $$('.search-result-item', dd);
+        if (!items.length) {
+          state.searchFocusIdx = -1;
+          input.removeAttribute('aria-activedescendant');
+          return;
+        }
+        state.searchFocusIdx = (nextIdx + items.length) % items.length;
+        items.forEach((el, i) => {
+          const active = i === state.searchFocusIdx;
+          el.classList.toggle('focused', active);
+          el.setAttribute('aria-selected', String(active));
+          if (active) {
+            input.setAttribute('aria-activedescendant', el.id);
+            el.scrollIntoView({ block: 'nearest' });
+          }
+        });
+      }
+
+      function getActiveFilterSummary() {
+        const parts = [];
+        if (state.category !== 'all') {
+          const catObj = CATEGORIES.find((c) => c.id === state.category);
+          parts.push(`in ${catObj ? catObj.name : state.category}`);
+        }
+        if (state.brands.size > 0) parts.push('selected brands');
+        if (state.priceMin > 0 || state.priceMax < 9000) {
+          parts.push(`${formatGEL(state.priceMin)}–${formatGEL(state.priceMax)}`);
+        }
+        return parts.length ? ` (${parts.join(', ')})` : '';
+      }
+
+      function syncSearchViews(openDesktopIfQuery = false) {
+        const q = state.search;
+        const desktopInput = $('#header-search');
+        const mobileInput = $('#mobile-search-input');
+        if (desktopInput.value !== q) desktopInput.value = q;
+        if (mobileInput.value !== q) mobileInput.value = q;
+        $('#header-search-clear').classList.toggle('visible', q.length > 0);
+        $('#mobile-search-clear').classList.toggle('visible', q.length > 0);
+
+        const ddOpen = $('#search-dropdown').classList.contains('open');
+        if (q.trim() && (openDesktopIfQuery || ddOpen)) {
+          renderSearchDropdown(q);
+        } else if (!q.trim() || !openDesktopIfQuery) {
+          if (!q.trim() || !ddOpen) closeSearchDropdown();
+        }
+        renderMobileSearchResults(q);
       }
 
       function renderSearchDropdown(query) {
@@ -6269,19 +6556,21 @@
         const clearBtn = $('#header-search-clear');
         clearBtn.classList.toggle('visible', query.length > 0);
         state.searchFocusIdx = -1;
+        input.removeAttribute('aria-activedescendant');
 
-        if (!query.trim()) {
-          dd.classList.remove('open');
-          input.setAttribute('aria-expanded', 'false');
+        const trimmed = String(query || '').trim();
+        if (!trimmed) {
+          closeSearchDropdown();
           return;
         }
-        const matches = matchProducts(query);
+        const matches = getFilteredProducts(trimmed);
         if (matches.length === 0) {
-          dd.innerHTML = `<div class="search-empty">No devices match "<strong>${esc(query)}</strong>"</div>`;
+          const filterNote = getActiveFilterSummary();
+          dd.innerHTML = `<div class="search-empty">No devices match "<strong>${esc(trimmed)}</strong>"${esc(filterNote)}</div>`;
         } else {
           dd.innerHTML = `
-            ${matches.slice(0, 6).map((p) => `
-              <button type="button" class="search-result-item" role="option" data-search-pick="${esc(p.id)}">
+            ${matches.slice(0, 6).map((p, i) => `
+              <button type="button" id="search-opt-${i}" class="search-result-item" role="option" aria-selected="false" data-search-pick="${esc(p.id)}">
                 <img class="search-result-thumb" src="${esc(p.images[0])}" alt="" data-fallback-cat="${esc(p.category)}" data-fallback-label="${esc(p.name)}" />
                 <span class="search-result-info">
                   <span class="search-result-name" style="display:block;">${esc(p.name)}</span>
@@ -6299,8 +6588,7 @@
         const viewAll = $('#search-view-all');
         if (viewAll) {
           viewAll.addEventListener('click', () => {
-            dd.classList.remove('open');
-            input.setAttribute('aria-expanded', 'false');
+            closeSearchDropdown();
             $('#catalog').scrollIntoView({ behavior: 'smooth' });
           });
         }
@@ -6309,25 +6597,37 @@
       function renderMobileSearchResults(query) {
         const container = $('#mobile-search-results');
         $('#mobile-search-clear').classList.toggle('visible', query.length > 0);
-        if (!query.trim()) {
+        const trimmed = String(query || '').trim();
+        if (!trimmed) {
           container.innerHTML = '';
           return;
         }
-        const matches = matchProducts(query);
+        const matches = getFilteredProducts(trimmed);
         if (matches.length === 0) {
-          container.innerHTML = `<div class="search-empty">No results for "${esc(query)}"</div>`;
+          const filterNote = getActiveFilterSummary();
+          container.innerHTML = `<div class="search-empty">No results for "${esc(trimmed)}"${esc(filterNote)}</div>`;
           return;
         }
-        container.innerHTML = matches.slice(0, 7).map((p) => `
-          <button type="button" class="search-result-item" data-search-pick="${esc(p.id)}">
-            <img class="search-result-thumb" src="${esc(p.images[0])}" alt="" data-fallback-cat="${esc(p.category)}" data-fallback-label="${esc(p.name)}" />
-            <span class="search-result-info">
-              <span class="search-result-name" style="display:block;">${esc(p.name)}</span>
-              <span class="search-result-meta">${esc(p.brand)} · ${esc(p.category)}</span>
-            </span>
-            <span class="search-result-price tabular">${formatGEL(p.price)}</span>
-          </button>
-        `).join('');
+        container.innerHTML = `
+          ${matches.slice(0, 7).map((p) => `
+            <button type="button" class="search-result-item" data-search-pick="${esc(p.id)}">
+              <img class="search-result-thumb" src="${esc(p.images[0])}" alt="" data-fallback-cat="${esc(p.category)}" data-fallback-label="${esc(p.name)}" />
+              <span class="search-result-info">
+                <span class="search-result-name" style="display:block;">${esc(p.name)}</span>
+                <span class="search-result-meta">${esc(p.brand)} · ${esc(p.category)}</span>
+              </span>
+              <span class="search-result-price tabular">${formatGEL(p.price)}</span>
+            </button>
+          `).join('')}
+          ${matches.length > 0 ? `<button type="button" class="search-footer-btn" id="mob-search-view-all">View all ${matches.length} result${matches.length === 1 ? '' : 's'} in catalog →</button>` : ''}
+        `;
+        const mobViewAll = $('#mob-search-view-all');
+        if (mobViewAll) {
+          mobViewAll.addEventListener('click', () => {
+            toggleMobileSearch(false);
+            $('#catalog').scrollIntoView({ behavior: 'smooth' });
+          });
+        }
       }
 
       /* ===================================================================
@@ -6450,6 +6750,7 @@
         state.category = catId;
         renderCategoryControls();
         renderCatalog();
+        syncSearchViews(false);
         if (scroll) {
           $('#catalog').scrollIntoView({ behavior: 'smooth' });
         }
@@ -6482,7 +6783,10 @@
         bar.classList.toggle('open', open);
         bar.setAttribute('aria-hidden', String(!open));
         $('#btn-mobile-search').setAttribute('aria-expanded', String(open));
-        if (open) setTimeout(() => $('#mobile-search-input').focus(), 40);
+        if (open) {
+          renderMobileSearchResults(state.search);
+          setTimeout(() => $('#mobile-search-input').focus(), 40);
+        }
       };
       $('#btn-mobile-search').addEventListener('click', () => toggleMobileSearch());
 
@@ -6492,8 +6796,7 @@
 
       desktopSearch.addEventListener('input', () => {
         state.search = desktopSearch.value;
-        mobileSearch.value = state.search;
-        renderSearchDropdown(state.search);
+        syncSearchViews(true);
         renderCatalog();
       });
 
@@ -6502,49 +6805,64 @@
       });
 
       desktopSearch.addEventListener('keydown', (e) => {
-        const items = $$('.search-result-item', $('#search-dropdown'));
-        if (e.key === 'ArrowDown' && items.length) {
+        const dd = $('#search-dropdown');
+        const items = $$('.search-result-item', dd);
+        if (e.key === 'ArrowDown') {
+          if (!dd.classList.contains('open') && desktopSearch.value.trim()) {
+            renderSearchDropdown(desktopSearch.value);
+          }
+          const liveItems = $$('.search-result-item', dd);
+          if (liveItems.length) {
+            e.preventDefault();
+            updateSearchHighlight(state.searchFocusIdx + 1);
+          }
+        } else if (e.key === 'ArrowUp') {
+          if (!dd.classList.contains('open') && desktopSearch.value.trim()) {
+            renderSearchDropdown(desktopSearch.value);
+          }
+          const liveItems = $$('.search-result-item', dd);
+          if (liveItems.length) {
+            e.preventDefault();
+            updateSearchHighlight(state.searchFocusIdx <= 0 ? liveItems.length - 1 : state.searchFocusIdx - 1);
+          }
+        } else if (e.key === 'Home' && dd.classList.contains('open') && items.length) {
           e.preventDefault();
-          state.searchFocusIdx = (state.searchFocusIdx + 1) % items.length;
-          items.forEach((el, i) => el.classList.toggle('focused', i === state.searchFocusIdx));
-        } else if (e.key === 'ArrowUp' && items.length) {
+          updateSearchHighlight(0);
+        } else if (e.key === 'End' && dd.classList.contains('open') && items.length) {
           e.preventDefault();
-          state.searchFocusIdx = (state.searchFocusIdx - 1 + items.length) % items.length;
-          items.forEach((el, i) => el.classList.toggle('focused', i === state.searchFocusIdx));
+          updateSearchHighlight(items.length - 1);
         } else if (e.key === 'Enter') {
-          if (state.searchFocusIdx >= 0 && items[state.searchFocusIdx]) {
+          if (dd.classList.contains('open') && state.searchFocusIdx >= 0 && items[state.searchFocusIdx]) {
             e.preventDefault();
             items[state.searchFocusIdx].click();
           } else {
-            $('#search-dropdown').classList.remove('open');
+            closeSearchDropdown();
             $('#catalog').scrollIntoView({ behavior: 'smooth' });
           }
         } else if (e.key === 'Escape') {
-          $('#search-dropdown').classList.remove('open');
+          if (dd.classList.contains('open')) {
+            e.stopPropagation();
+            closeSearchDropdown();
+          }
         }
       });
 
       $('#header-search-clear').addEventListener('click', () => {
         state.search = '';
-        desktopSearch.value = '';
-        mobileSearch.value = '';
-        renderSearchDropdown('');
+        syncSearchViews(false);
         renderCatalog();
         desktopSearch.focus();
       });
 
       mobileSearch.addEventListener('input', () => {
         state.search = mobileSearch.value;
-        desktopSearch.value = state.search;
-        renderMobileSearchResults(state.search);
+        syncSearchViews(false);
         renderCatalog();
       });
 
       $('#mobile-search-clear').addEventListener('click', () => {
         state.search = '';
-        mobileSearch.value = '';
-        desktopSearch.value = '';
-        renderMobileSearchResults('');
+        syncSearchViews(false);
         renderCatalog();
         mobileSearch.focus();
       });
@@ -6552,8 +6870,7 @@
       // Close desktop search dropdown when clicking outside
       document.addEventListener('click', (e) => {
         if (!e.target.closest('#header-search-wrap')) {
-          $('#search-dropdown').classList.remove('open');
-          desktopSearch.setAttribute('aria-expanded', 'false');
+          closeSearchDropdown();
         }
       });
 
@@ -6570,6 +6887,7 @@
           state.priceMin = Math.max(0, v);
           syncPriceUI();
           renderCatalog();
+          syncSearchViews(false);
         });
         maxEl.addEventListener('input', () => {
           let v = Number(maxEl.value);
@@ -6577,6 +6895,7 @@
           state.priceMax = Math.min(9000, v);
           syncPriceUI();
           renderCatalog();
+          syncSearchViews(false);
         });
       };
       bindRangePair($('#range-min'), $('#range-max'));
@@ -6586,6 +6905,7 @@
       $('#sort-select').addEventListener('change', (e) => {
         state.sort = e.target.value;
         renderCatalog();
+        syncSearchViews(false);
       });
       $('#desktop-filter-reset').addEventListener('click', resetFilters);
       $('#mob-filter-reset').addEventListener('click', resetFilters);
@@ -6595,6 +6915,7 @@
         state.sort = 'rating';
         $('#sort-select').value = 'rating';
         renderCatalog();
+        syncSearchViews(false);
         $('#catalog').scrollIntoView({ behavior: 'smooth' });
       });
 
@@ -6687,7 +7008,7 @@
           return;
         }
         if (target.dataset.searchPick) {
-          $('#search-dropdown').classList.remove('open');
+          closeSearchDropdown();
           toggleMobileSearch(false);
           openProductModal(target.dataset.searchPick);
           return;
@@ -6719,10 +7040,7 @@
         }
         if (target.hasAttribute('data-clear-search')) {
           state.search = '';
-          desktopSearch.value = '';
-          mobileSearch.value = '';
-          $('#header-search-clear').classList.remove('visible');
-          $('#mobile-search-clear').classList.remove('visible');
+          syncSearchViews(false);
           renderCatalog();
           return;
         }
@@ -6731,12 +7049,14 @@
           state.priceMax = 9000;
           syncPriceUI();
           renderCatalog();
+          syncSearchViews(false);
           return;
         }
         if (target.dataset.clearBrand) {
           state.brands.delete(target.dataset.clearBrand);
           renderBrandLists();
           renderCatalog();
+          syncSearchViews(false);
           return;
         }
 
@@ -6775,6 +7095,7 @@
             box.checked = cb.checked;
           });
           renderCatalog();
+          syncSearchViews(false);
         }
       });
 
@@ -6790,7 +7111,7 @@
         if (e.key === 'Escape') {
           closeAllOverlays();
           toggleMobileSearch(false);
-          $('#search-dropdown').classList.remove('open');
+          closeSearchDropdown();
           return;
         }
         if (e.key === 'Tab') {
