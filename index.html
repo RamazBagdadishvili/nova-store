@@ -4632,7 +4632,7 @@
           featured: false,
           bestSeller: false,
           badge: 'New',
-          variants: ['Jet Black 46mm', 'Silver 42mm'],
+          variants: ['Jet Black (46 mm)', 'Rose Gold (46 mm)', 'Silver (46 mm)'],
           images: [px('5081929'), px('5081417'), px('5081922')],
           shortDesc: 'Thinnest Apple Watch ever featuring a wide-angle OLED screen, sleep apnea alerts, and depth gauge.',
           specsLine: '46 mm OLED · 9.7 mm Thin · Fast Charge',
@@ -4846,7 +4846,7 @@
           featured: false,
           bestSeller: false,
           badge: 'Creator',
-          variants: ['2 TB', '4 TB'],
+          variants: ['Black / Forged Orange', 'Monterey Gray'],
           images: [px('13595110'), px('5335964'), px('13595095')],
           shortDesc: 'Pocket-sized forged aluminum NVMe drive delivering 2,000 MB/s read/write for 4K/8K field workflows.',
           specsLine: '2 TB NVMe · 2,000 MB/s · USB 3.2 Gen 2x2',
@@ -5417,6 +5417,8 @@
           fill.style.width = `${Math.max(0, pctMax - pctMin)}%`;
           rMin.value = state.priceMin;
           rMax.value = state.priceMax;
+          rMin.style.zIndex = state.priceMin > 7500 ? '3' : '1';
+          rMax.style.zIndex = '2';
         };
         updateSet($('#price-min-display'), $('#price-max-display'), $('#price-range-fill'), $('#range-min'), $('#range-max'));
         updateSet($('#mob-price-min-display'), $('#mob-price-max-display'), $('#mob-price-range-fill'), $('#mob-range-min'), $('#mob-range-max'));
@@ -6776,12 +6778,42 @@
         }
       });
 
-      // Escape closes overlays globally
+      // Close centered modals when clicking directly on the modal-wrap backdrop
+      $$('.modal-wrap').forEach((wrap) => {
+        wrap.addEventListener('click', (e) => {
+          if (e.target === wrap) closeAllOverlays();
+        });
+      });
+
+      // Escape closes overlays globally & Tab traps focus inside open modal/drawer
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           closeAllOverlays();
           toggleMobileSearch(false);
           $('#search-dropdown').classList.remove('open');
+          return;
+        }
+        if (e.key === 'Tab') {
+          const activeId = OVERLAY_IDS.find((id) => {
+            const el = document.getElementById(id);
+            return el && el.classList.contains('open');
+          });
+          if (!activeId) return;
+          const dialog = document.getElementById(activeId);
+          const focusables = $$(
+            'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+            dialog
+          ).filter((el) => el.offsetParent !== null);
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+            e.preventDefault();
+            first.focus();
+          }
         }
       });
 
