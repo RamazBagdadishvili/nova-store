@@ -313,30 +313,52 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px 18px;
       min-height: 34px;
-      padding-block: 5px;
+      padding-block: 6px;
     }
 
     .topbar-copy {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 4px 8px;
       min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      line-height: 1.35;
+    }
+
+    .topbar-promo-action {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .topbar-text-desktop {
+      display: inline;
+    }
+
+    .topbar-text-mobile {
+      display: none;
+    }
+
+    .topbar-text-desktop[hidden],
+    .topbar-text-mobile[hidden] {
+      display: none !important;
     }
 
     .topbar-code {
       font-family: var(--font-display);
       font-weight: 700;
       font-size: 11px;
+      line-height: 1.2;
       letter-spacing: 0.08em;
       color: var(--accent);
       background: var(--accent-soft);
-      padding: 2px 7px;
+      padding: 3px 8px;
+      min-height: 22px;
       border-radius: 3px;
+      flex-shrink: 0;
       cursor: pointer;
       transition: opacity 0.15s ease;
     }
@@ -346,7 +368,9 @@
     }
 
     .topbar-code:disabled {
-      opacity: 0.55;
+      color: var(--text-muted);
+      background: var(--bg-surface);
+      opacity: 1;
       cursor: not-allowed;
       text-decoration: line-through;
     }
@@ -359,12 +383,40 @@
       color: var(--text-muted);
     }
 
-    @media (max-width: 767px) {
+    @media (max-width: 1023px) {
       .topbar-meta {
         display: none;
       }
       .topbar-inner {
         justify-content: center;
+      }
+      .topbar-copy {
+        justify-content: center;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .topbar-inner {
+        padding-block: 7px;
+      }
+      .topbar-copy {
+        font-size: 11.5px;
+        gap: 3px 8px;
+      }
+      .topbar-promo-action {
+        justify-content: center;
+        gap: 5px;
+      }
+      .topbar-text-desktop {
+        display: none;
+      }
+      .topbar-text-mobile {
+        display: inline;
+      }
+      .topbar-code {
+        min-height: 24px;
+        padding: 3px 8px;
       }
     }
 
@@ -3643,6 +3695,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      max-width: 100%;
       padding: 11px 15px;
       background: #11131b;
       color: #f5f6fa;
@@ -3651,7 +3704,9 @@
       box-shadow: var(--shadow-lg);
       font-size: 13px;
       font-weight: 500;
-      pointer-events: auto;
+      line-height: 1.35;
+      pointer-events: none;
+      user-select: none;
       animation: toastIn 0.28s var(--ease);
     }
 
@@ -3684,13 +3739,29 @@
       to { opacity: 0; transform: translateY(-8px); }
     }
 
+    @keyframes toastInMobile {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes toastOutMobile {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(8px); }
+    }
+
     @media (max-width: 767px) {
       .toast-region {
-        top: 12px;
-        width: calc(100vw - 28px);
+        top: auto;
+        bottom: calc(var(--mobile-nav-h) + env(safe-area-inset-bottom, 0px) + 14px);
+        width: min(360px, calc(100vw - 28px));
       }
       .toast {
-        width: 100%;
+        width: auto;
+        max-width: 100%;
+        animation: toastInMobile 0.26s var(--ease);
+      }
+      .toast.leaving {
+        animation: toastOutMobile 0.2s ease forwards;
       }
     }
 
@@ -3717,6 +3788,10 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
+      .toast, .toast.leaving {
+        animation: none !important;
+        transform: none !important;
+      }
       .reveal {
         opacity: 1;
         transform: none;
@@ -3731,9 +3806,13 @@
   <div class="topbar" id="topbar">
     <div class="container topbar-inner">
       <div class="topbar-copy" id="topbar-copy">
-        <span id="topbar-promo-prefix">Complimentary delivery across Georgia on orders over 1,500 ₾ — Use code</span>
-        <button type="button" class="topbar-code" id="topbar-copy-code" aria-label="Copy promo code NOVA20">NOVA20</button>
-        <span id="topbar-promo-suffix">for 20% off</span>
+        <span class="topbar-text-desktop" id="topbar-promo-prefix">Complimentary delivery across Georgia on orders over 1,500 ₾ — Use code</span>
+        <span class="topbar-text-mobile" id="topbar-promo-prefix-mob">Free delivery from 1,500 ₾</span>
+        <span class="topbar-promo-action" id="topbar-promo-action">
+          <span class="topbar-text-mobile" id="topbar-promo-mid-mob">20% off with</span>
+          <button type="button" class="topbar-code" id="topbar-copy-code" aria-label="Copy promo code NOVA20">NOVA20</button>
+          <span class="topbar-text-desktop" id="topbar-promo-suffix">for 20% off</span>
+        </span>
       </div>
       <div class="topbar-meta">
         <span>Chavchavadze Ave 24, Tbilisi</span>
@@ -4402,7 +4481,7 @@
   </div>
 
   <!-- Toast Region -->
-  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false" aria-relevant="additions text"></div>
 
   <script>
     (function () {
@@ -5659,22 +5738,77 @@
       }
 
       /* ===================================================================
-         TOAST NOTIFICATIONS
+         TOAST NOTIFICATIONS (Non-blocking, deduplicated, capped & timer-safe)
       =================================================================== */
+      const MAX_VISIBLE_TOASTS = 2;
+      const TOAST_DURATION_MS = 3200;
+      const activeToasts = new Map();
+
+      function dismissToast(entry, immediate = false) {
+        if (!entry) return;
+        if (entry.dismissTimer) {
+          clearTimeout(entry.dismissTimer);
+          entry.dismissTimer = null;
+        }
+        if (entry.removeTimer) {
+          clearTimeout(entry.removeTimer);
+          entry.removeTimer = null;
+        }
+        if (activeToasts.get(entry.key) === entry) {
+          activeToasts.delete(entry.key);
+        }
+        if (!entry.el || !entry.el.isConnected) return;
+        if (immediate || prefersReduced) {
+          entry.el.remove();
+          return;
+        }
+        entry.el.classList.add('leaving');
+        entry.removeTimer = setTimeout(() => {
+          entry.removeTimer = null;
+          if (entry.el && entry.el.isConnected) entry.el.remove();
+        }, 220);
+      }
+
       function showToast(message, type = 'info') {
         const region = $('#toast-region');
+        if (!region) return;
+        const msg = String(message || '').trim();
+        if (!msg) return;
+        const safeType = (type === 'success' || type === 'warning' || type === 'error' || type === 'info')
+          ? type
+          : 'info';
+        const key = `${safeType}::${msg}`;
+
+        // Deduplicate: restart auto-dismiss timer on matching visible toast
+        const existing = activeToasts.get(key);
+        if (existing && existing.el && existing.el.isConnected) {
+          if (existing.dismissTimer) clearTimeout(existing.dismissTimer);
+          if (existing.removeTimer) {
+            clearTimeout(existing.removeTimer);
+            existing.removeTimer = null;
+          }
+          existing.el.classList.remove('leaving');
+          existing.dismissTimer = setTimeout(() => dismissToast(existing), TOAST_DURATION_MS);
+          return;
+        }
+
+        // Limit simultaneously visible notifications
+        while (activeToasts.size >= MAX_VISIBLE_TOASTS) {
+          const oldest = activeToasts.values().next().value;
+          if (!oldest) break;
+          dismissToast(oldest, true);
+        }
+
         const el = document.createElement('div');
-        el.className = `toast ${type}`;
-        const icon = type === 'success' ? ICONS.check : (type === 'error' || type === 'warning') ? ICONS.alert : ICONS.info;
-        el.innerHTML = `<span class="toast-icon">${icon}</span><span>${esc(message)}</span>`;
+        el.className = `toast ${safeType}`;
+        el.setAttribute('role', safeType === 'error' ? 'alert' : 'status');
+        const icon = safeType === 'success' ? ICONS.check : (safeType === 'error' || safeType === 'warning') ? ICONS.alert : ICONS.info;
+        el.innerHTML = `<span class="toast-icon" aria-hidden="true">${icon}</span><span>${esc(msg)}</span>`;
         region.appendChild(el);
-        const remove = () => {
-          if (!el.isConnected) return;
-          el.classList.add('leaving');
-          setTimeout(() => el.remove(), 220);
-        };
-        el.addEventListener('click', remove);
-        setTimeout(remove, 3200);
+
+        const entry = { key, el, dismissTimer: null, removeTimer: null };
+        activeToasts.set(key, entry);
+        entry.dismissTimer = setTimeout(() => dismissToast(entry), TOAST_DURATION_MS);
       }
 
       /* ===================================================================
@@ -6506,6 +6640,7 @@
       }
 
       function closeAllOverlays() {
+        stopCheckoutDeliverySync();
         OVERLAY_IDS.forEach((id) => {
           const el = document.getElementById(id);
           if (el) {
@@ -6527,6 +6662,9 @@
       }
 
       function openOverlay(id) {
+        if (id !== 'checkout-modal') {
+          stopCheckoutDeliverySync();
+        }
         const currentActive = getActiveOverlayId();
         if (!currentActive && !state.lastFocusedEl && document.activeElement instanceof HTMLElement) {
           const inOverlay = OVERLAY_IDS.some((oid) => {
@@ -6788,6 +6926,148 @@
         }
       }
 
+      /* ===================================================================
+         CHECKOUT DELIVERY LIVE SYNC (Cutoff, midnight, visibility & focus)
+      =================================================================== */
+      let checkoutDeliveryTimer = null;
+      let checkoutDeliveryListenersBound = false;
+      let checkoutDisplayedOptionSig = '';
+      let checkoutDisplayedPreviewText = '';
+      let checkoutDisplayedCity = '';
+      let checkoutDisplayedCityLabel = '';
+
+      function getMsUntilNextDeliveryBoundary(nowDate = new Date()) {
+        const now = getTbilisiNowParts(nowDate);
+        const secondsToday = now.hour * 3600 + now.minute * 60 + now.second;
+        const msInSecond = nowDate.getMilliseconds();
+        const cutoffSec = DELIVERY_CUTOFF_HOUR * 3600;
+        const targetSec = (now.weekday !== 0 && secondsToday < cutoffSec) ? cutoffSec : 86400;
+        const rawMs = (targetSec - secondsToday) * 1000 - msInSecond;
+        return Math.max(1000, Math.min(rawMs + 250, 60000));
+      }
+
+      function handleCheckoutDeliveryResume() {
+        if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+        const result = refreshCheckoutDeliveryUI(new Date(), { announceIfChanged: true });
+        if (result && result.active) {
+          scheduleCheckoutDeliveryTick();
+        }
+      }
+
+      function stopCheckoutDeliverySync() {
+        if (checkoutDeliveryTimer) {
+          clearTimeout(checkoutDeliveryTimer);
+          checkoutDeliveryTimer = null;
+        }
+        if (checkoutDeliveryListenersBound) {
+          document.removeEventListener('visibilitychange', handleCheckoutDeliveryResume);
+          window.removeEventListener('focus', handleCheckoutDeliveryResume);
+          checkoutDeliveryListenersBound = false;
+        }
+        checkoutDisplayedOptionSig = '';
+        checkoutDisplayedPreviewText = '';
+        checkoutDisplayedCity = '';
+        checkoutDisplayedCityLabel = '';
+      }
+
+      function refreshCheckoutDeliveryUI(nowDate = new Date(), options = {}) {
+        const announceIfChanged = Boolean(options.announceIfChanged);
+        const modal = $('#checkout-modal');
+        const form = $('#checkout-form');
+        const citySelect = $('#co-city');
+        const deliveryPreview = $('#co-delivery-preview');
+        if (!modal || !modal.classList.contains('open') || !form || !citySelect || !deliveryPreview) {
+          stopCheckoutDeliverySync();
+          return { active: false, changed: false, sameCityLabelChanged: false, estimate: null };
+        }
+
+        const selectedCity = citySelect.value || 'Tbilisi';
+        const estimates = SUPPORTED_CITIES.map((city) => ({
+          city,
+          est: getDeliveryEstimate(city, nowDate)
+        }));
+        const optionSig = estimates.map((x) => `${x.city}:${x.est.optionLabel}`).join('|');
+
+        let optionsChanged = false;
+        if (optionSig !== checkoutDisplayedOptionSig) {
+          const optEls = Array.from(citySelect.options || []);
+          estimates.forEach((item, idx) => {
+            const opt = optEls[idx];
+            if (opt && opt.textContent !== item.est.optionLabel) {
+              opt.textContent = item.est.optionLabel;
+              optionsChanged = true;
+            }
+          });
+          if (citySelect.value !== selectedCity) {
+            citySelect.value = selectedCity;
+          }
+          checkoutDisplayedOptionSig = optionSig;
+        }
+
+        const selectedEntry = estimates.find((x) => x.city === selectedCity) || {
+          city: selectedCity,
+          est: getDeliveryEstimate(selectedCity, nowDate)
+        };
+        const selectedEst = selectedEntry.est;
+        const previewText = `Estimated delivery to ${selectedEst.city}: ${selectedEst.label} (${STORE_TIMEZONE} time).`;
+        const sameCityLabelChanged = checkoutDisplayedCity === selectedCity &&
+          checkoutDisplayedCityLabel !== '' &&
+          checkoutDisplayedCityLabel !== selectedEst.label;
+
+        let previewChanged = false;
+        if (previewText !== checkoutDisplayedPreviewText) {
+          deliveryPreview.innerHTML = `Estimated delivery to ${esc(selectedEst.city)}: <strong>${esc(selectedEst.label)}</strong> (${STORE_TIMEZONE} time).`;
+          checkoutDisplayedPreviewText = previewText;
+          previewChanged = true;
+        }
+
+        checkoutDisplayedCity = selectedCity;
+        checkoutDisplayedCityLabel = selectedEst.label;
+
+        if (sameCityLabelChanged && announceIfChanged) {
+          showToast(`Delivery estimate updated for ${selectedEst.city}: ${selectedEst.shortLabel}`, 'info');
+        }
+
+        return {
+          active: true,
+          changed: optionsChanged || previewChanged,
+          sameCityLabelChanged,
+          estimate: selectedEst
+        };
+      }
+
+      function scheduleCheckoutDeliveryTick() {
+        if (checkoutDeliveryTimer) {
+          clearTimeout(checkoutDeliveryTimer);
+          checkoutDeliveryTimer = null;
+        }
+        const modal = $('#checkout-modal');
+        const form = $('#checkout-form');
+        if (!modal || !modal.classList.contains('open') || !form) {
+          stopCheckoutDeliverySync();
+          return;
+        }
+        const delayMs = getMsUntilNextDeliveryBoundary(new Date());
+        checkoutDeliveryTimer = setTimeout(() => {
+          checkoutDeliveryTimer = null;
+          const result = refreshCheckoutDeliveryUI(new Date(), { announceIfChanged: true });
+          if (result && result.active) {
+            scheduleCheckoutDeliveryTick();
+          }
+        }, delayMs);
+      }
+
+      function startCheckoutDeliverySync(initialDate = new Date()) {
+        stopCheckoutDeliverySync();
+        refreshCheckoutDeliveryUI(initialDate, { announceIfChanged: false });
+        if (!checkoutDeliveryListenersBound) {
+          document.addEventListener('visibilitychange', handleCheckoutDeliveryResume);
+          window.addEventListener('focus', handleCheckoutDeliveryResume);
+          checkoutDeliveryListenersBound = true;
+        }
+        scheduleCheckoutDeliveryTick();
+      }
+
       function openCheckoutModal() {
         if (state.cart.length === 0) {
           showToast('Add a product before checking out', 'info');
@@ -6798,13 +7078,14 @@
           persistPromo();
           renderCartDrawer();
         }
-        const totals = getCartTotals();
+        const openNow = new Date();
+        const totals = getCartTotals(openNow.getTime());
         const initialCity = 'Tbilisi';
-        const initialEta = getDeliveryEstimate(initialCity);
-        const nowParts = getTbilisiNowParts();
+        const initialEta = getDeliveryEstimate(initialCity, openNow);
+        const nowParts = getTbilisiNowParts(openNow);
         const expPlaceholder = `${String(nowParts.month).padStart(2, '0')}/${String((nowParts.year + 2) % 100).padStart(2, '0')}`;
         const cityOptionsHTML = SUPPORTED_CITIES.map((city) => {
-          const est = getDeliveryEstimate(city);
+          const est = getDeliveryEstimate(city, openNow);
           return `<option value="${esc(city)}">${esc(est.optionLabel)}</option>`;
         }).join('');
         state.paymentMethod = 'card';
@@ -6917,8 +7198,8 @@
         const citySelect = $('#co-city');
         const deliveryPreview = $('#co-delivery-preview');
         const updateDeliveryPreview = () => {
-          const est = getDeliveryEstimate(citySelect.value);
-          deliveryPreview.innerHTML = `Estimated delivery to ${esc(est.city)}: <strong>${esc(est.label)}</strong> (${STORE_TIMEZONE} time).`;
+          refreshCheckoutDeliveryUI(new Date(), { announceIfChanged: false });
+          scheduleCheckoutDeliveryTick();
         };
         citySelect.addEventListener('change', updateDeliveryPreview);
 
@@ -7033,15 +7314,29 @@
             return;
           }
 
-          const finalTotals = getCartTotals();
+          const submitNow = new Date();
+          const deliveryCheck = refreshCheckoutDeliveryUI(submitNow, { announceIfChanged: false });
+          if (deliveryCheck.sameCityLabelChanged) {
+            showToast(
+              `Delivery estimate updated to ${deliveryCheck.estimate.label}. Please review and confirm again.`,
+              'warning'
+            );
+            const submitBtn = $('#co-submit-btn');
+            if (submitBtn && typeof submitBtn.focus === 'function') submitBtn.focus({ preventScroll: true });
+            scheduleCheckoutDeliveryTick();
+            return;
+          }
+
+          const finalTotals = getCartTotals(submitNow.getTime());
           if (finalTotals.count === 0) {
             showToast('Your cart is empty', 'info');
             closeAllOverlays();
             return;
           }
 
-          const orderId = generateOrderId();
-          const deliveryEst = getDeliveryEstimate(city);
+          const orderId = generateOrderId(submitNow);
+          const deliveryEst = deliveryCheck.estimate || getDeliveryEstimate(city, submitNow);
+          stopCheckoutDeliverySync();
 
           // Clear cart cleanly after simulated purchase
           state.cart = [];
@@ -7081,6 +7376,7 @@
         });
 
         openOverlay('checkout-modal');
+        startCheckoutDeliverySync(openNow);
       }
 
       /* ===================================================================
@@ -7385,6 +7681,8 @@
 
         const topbarCode = $('#topbar-copy-code');
         const topbarPrefix = $('#topbar-promo-prefix');
+        const topbarPrefixMob = $('#topbar-promo-prefix-mob');
+        const topbarMidMob = $('#topbar-promo-mid-mob');
         const topbarSuffix = $('#topbar-promo-suffix');
         if (topbarCode) {
           topbarCode.disabled = expired;
@@ -7397,7 +7695,15 @@
             ? 'Complimentary delivery across Georgia on orders over 1,500 ₾ —'
             : 'Complimentary delivery across Georgia on orders over 1,500 ₾ — Use code';
         }
+        if (topbarPrefixMob) {
+          topbarPrefixMob.textContent = 'Free delivery from 1,500 ₾';
+        }
+        if (topbarMidMob) {
+          topbarMidMob.hidden = expired;
+          topbarMidMob.textContent = expired ? '' : `${PROMO_DISCOUNT_PCT}% off with`;
+        }
         if (topbarSuffix) {
+          topbarSuffix.hidden = expired;
           topbarSuffix.textContent = expired ? '' : `for ${PROMO_DISCOUNT_PCT}% off`;
         }
 
