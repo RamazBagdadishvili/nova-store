@@ -35,11 +35,13 @@
       --border: rgba(255, 255, 255, 0.085);
       --border-strong: rgba(255, 255, 255, 0.17);
       --text: #f4f5f8;
-      --text-secondary: #a5a9b8;
-      --text-muted: #727789;
-      --accent: #3b82f6;
-      --accent-hover: #5b9dff;
-      --accent-purple: #9b87f5;
+      --text-secondary: #a8adbd;
+      --text-muted: #949ab0;
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --accent-solid: #2563eb;
+      --accent-solid-hover: #1d4ed8;
+      --accent-purple: #a99aff;
       --accent-soft: rgba(59, 130, 246, 0.14);
       --purple-soft: rgba(155, 135, 245, 0.14);
       --success: #34d399;
@@ -77,17 +79,19 @@
       --border: rgba(12, 15, 24, 0.09);
       --border-strong: rgba(12, 15, 24, 0.19);
       --text: #0a0c12;
-      --text-secondary: #484e5f;
-      --text-muted: #676d80;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --accent-purple: #6e59cf;
+      --text-secondary: #434959;
+      --text-muted: #555c6e;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-solid: #1d4ed8;
+      --accent-solid-hover: #1e40af;
+      --accent-purple: #5b46c8;
       --accent-soft: rgba(37, 99, 235, 0.09);
       --purple-soft: rgba(110, 89, 207, 0.1);
-      --success: #059669;
+      --success: #047857;
       --success-soft: rgba(5, 150, 105, 0.1);
-      --warning: #d97706;
-      --danger: #dc2626;
+      --warning: #92400e;
+      --danger: #b91c1c;
       --danger-soft: rgba(220, 38, 38, 0.1);
       --shadow-sm: 0 2px 8px rgba(10, 12, 18, 0.06);
       --shadow-md: 0 12px 32px rgba(10, 12, 18, 0.1);
@@ -225,12 +229,18 @@
     }
 
     .btn-accent {
-      background: var(--accent);
+      background: var(--accent-solid);
       color: #ffffff;
     }
 
-    .btn-accent:hover {
-      background: var(--accent-hover);
+    .btn-accent:hover:not(:disabled) {
+      background: var(--accent-solid-hover);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
     }
 
     .btn-outline {
@@ -331,8 +341,14 @@
       transition: opacity 0.15s ease;
     }
 
-    .topbar-code:hover {
+    .topbar-code:hover:not(:disabled) {
       opacity: 0.85;
+    }
+
+    .topbar-code:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      text-decoration: line-through;
     }
 
     .topbar-meta {
@@ -477,6 +493,7 @@
 
     .search-input::placeholder {
       color: var(--text-muted);
+      opacity: 1;
     }
 
     .search-clear {
@@ -611,7 +628,7 @@
       height: 17px;
       padding: 0 4px;
       border-radius: 999px;
-      background: var(--accent);
+      background: var(--accent-solid);
       color: #fff;
       font-size: 10.5px;
       font-weight: 700;
@@ -834,7 +851,7 @@
     .hero-desc {
       font-size: clamp(0.95rem, 1.3vw, 1.08rem);
       line-height: 1.6;
-      color: rgba(244, 245, 248, 0.76);
+      color: rgba(244, 245, 248, 0.84);
       max-width: 470px;
       margin-bottom: 24px;
     }
@@ -846,7 +863,7 @@
       gap: 14px 24px;
       margin-bottom: 28px;
       padding-top: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .hero-price {
@@ -858,7 +875,7 @@
 
     .hero-spec-line {
       font-size: 12.5px;
-      color: rgba(244, 245, 248, 0.66);
+      color: rgba(244, 245, 248, 0.8);
       letter-spacing: 0.02em;
     }
 
@@ -958,7 +975,7 @@
     .hero-counter {
       font-size: 12px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.65);
+      color: rgba(255, 255, 255, 0.82);
       letter-spacing: 0.08em;
       margin-left: 8px;
     }
@@ -1140,9 +1157,9 @@
     }
 
     .cat-tile.active .cat-icon {
-      background: var(--accent);
+      background: var(--accent-solid);
       color: #fff;
-      border-color: var(--accent);
+      border-color: var(--accent-solid);
     }
 
     .cat-name {
@@ -1604,7 +1621,7 @@
 
     .cat-tab-num {
       font-size: 11px;
-      opacity: 0.7;
+      opacity: 0.9;
     }
 
     .catalog-layout {
@@ -1950,7 +1967,7 @@
 
     .offer-desc {
       font-size: 14.5px;
-      color: rgba(244, 245, 248, 0.74);
+      color: rgba(244, 245, 248, 0.82);
       max-width: 440px;
       line-height: 1.6;
     }
@@ -1966,7 +1983,7 @@
       min-width: 66px;
       padding: 12px 10px;
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: var(--radius-sm);
       text-align: center;
     }
@@ -1986,7 +2003,7 @@
       font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(244, 245, 248, 0.58);
+      color: rgba(244, 245, 248, 0.78);
       margin-top: 5px;
     }
 
@@ -2005,9 +2022,9 @@
       height: 44px;
       padding: 0 16px;
       border-radius: var(--radius-sm);
-      border: 1px dashed rgba(138, 180, 255, 0.55);
-      background: rgba(59, 130, 246, 0.12);
-      color: #dbeafe;
+      border: 1px dashed rgba(138, 180, 255, 0.65);
+      background: rgba(59, 130, 246, 0.14);
+      color: #e0edff;
       font-family: var(--font-display);
       font-weight: 700;
       font-size: 13.5px;
@@ -2015,9 +2032,48 @@
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    .promo-copy-btn:hover {
-      background: rgba(59, 130, 246, 0.22);
+    .promo-copy-btn:hover:not(:disabled) {
+      background: rgba(59, 130, 246, 0.24);
       border-color: #93c5fd;
+    }
+
+    .promo-copy-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      border-style: solid;
+      border-color: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(244, 245, 248, 0.78);
+      text-decoration: line-through;
+    }
+
+    .offer-banner.expired .offer-eyebrow {
+      color: #fca5a5;
+    }
+
+    .offer-banner.expired .countdown-num {
+      color: rgba(244, 245, 248, 0.72);
+    }
+
+    .offer-expired-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #fca5a5;
+      margin-top: -4px;
+    }
+
+    .drawer .offer-expired-note {
+      display: block;
+      color: var(--danger);
+      background: var(--danger-soft);
+      border: 1px solid var(--danger);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      margin: 0 0 10px;
+      line-height: 1.45;
     }
 
     .offer-visual {
@@ -2369,6 +2425,8 @@
 
     .field-input {
       width: 100%;
+      min-width: 0;
+      max-width: 100%;
       height: 44px;
       padding: 0 14px;
       background: var(--bg-input);
@@ -2377,6 +2435,11 @@
       font-size: 14px;
       color: var(--text);
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .field-input::placeholder {
+      color: var(--text-muted);
+      opacity: 1;
     }
 
     .field-input:focus {
@@ -2622,7 +2685,7 @@
         height: 16px;
         padding: 0 4px;
         border-radius: 999px;
-        background: var(--accent);
+        background: var(--accent-solid);
         color: #fff;
         font-size: 10px;
         font-weight: 700;
@@ -3295,19 +3358,29 @@
       width: min(880px, 100%);
     }
 
+    .checkout-dialog .modal-scroll {
+      width: 100%;
+      min-width: 0;
+    }
+
     .checkout-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      width: 100%;
     }
 
     .checkout-form-col {
       padding: 28px;
       border-right: 1px solid var(--border);
+      min-width: 0;
+      max-width: 100%;
     }
 
     .checkout-summary-col {
       padding: 60px 28px 28px;
       background: var(--bg-elev);
+      min-width: 0;
+      max-width: 100%;
     }
 
     .form-section-title {
@@ -3327,12 +3400,15 @@
 
     .form-grid-2 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 12px;
+      min-width: 0;
     }
 
     .form-field {
       margin-bottom: 10px;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .form-label {
@@ -3343,11 +3419,23 @@
       margin-bottom: 5px;
     }
 
+    .delivery-preview {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin: -2px 0 12px;
+      padding: 8px 11px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xs);
+      line-height: 1.45;
+    }
+
     .pay-methods {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
       margin-bottom: 12px;
+      min-width: 0;
     }
 
     .pay-option {
@@ -3356,13 +3444,19 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      padding: 12px 8px;
+      min-width: 0;
+      min-height: 58px;
+      padding: 10px 6px;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
       font-size: 12px;
       font-weight: 600;
+      line-height: 1.2;
+      text-align: center;
       color: var(--text-secondary);
       cursor: pointer;
+      white-space: normal;
+      overflow-wrap: break-word;
       transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
     }
 
@@ -3374,10 +3468,20 @@
 
     .card-fields-wrap {
       display: none;
+      min-width: 0;
     }
 
     .card-fields-wrap.visible {
       display: block;
+    }
+
+    .checkout-form-col .btn-block {
+      white-space: normal;
+      height: auto;
+      min-height: 48px;
+      padding: 12px 16px;
+      line-height: 1.3;
+      text-align: center;
     }
 
     .checkout-mini-item {
@@ -3388,16 +3492,24 @@
       padding-block: 9px;
       border-bottom: 1px solid var(--border);
       font-size: 13px;
+      min-width: 0;
+    }
+
+    .checkout-mini-item > div {
+      min-width: 0;
+      flex: 1;
     }
 
     .checkout-mini-name {
       color: var(--text);
       font-weight: 500;
+      overflow-wrap: anywhere;
     }
 
     .checkout-mini-qty {
       color: var(--text-muted);
       font-size: 12px;
+      overflow-wrap: anywhere;
     }
 
     .order-success-box {
@@ -3405,6 +3517,7 @@
       text-align: center;
       max-width: 520px;
       margin-inline: auto;
+      min-width: 0;
     }
 
     .success-check-ring {
@@ -3431,11 +3544,22 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      min-width: 0;
+    }
+
+    .order-code-card .summary-line {
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .order-code-card .summary-line > :last-child {
+      text-align: right;
+      overflow-wrap: anywhere;
     }
 
     @media (max-width: 820px) {
       .checkout-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
       .checkout-form-col {
         padding: 20px 16px;
@@ -3446,14 +3570,33 @@
         padding: 20px 16px calc(24px + env(safe-area-inset-bottom, 0px));
       }
       .form-grid-2 {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 0;
       }
       .pay-methods {
-        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
       .checkout-form-col .field-input {
         font-size: 16px;
+      }
+      .order-success-box {
+        padding: 36px 16px calc(28px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    @media (max-width: 359px) {
+      .checkout-form-col {
+        padding: 18px 12px;
+      }
+      .checkout-summary-col {
+        padding: 18px 12px calc(22px + env(safe-area-inset-bottom, 0px));
+      }
+      .pay-methods {
+        gap: 6px;
+      }
+      .pay-option {
+        padding: 10px 4px;
+        font-size: 11.5px;
       }
     }
 
@@ -3585,12 +3728,12 @@
   <a href="#main-content" class="sr-only">Skip to main content</a>
 
   <!-- Announcement Topbar -->
-  <div class="topbar">
+  <div class="topbar" id="topbar">
     <div class="container topbar-inner">
-      <div class="topbar-copy">
-        <span>Complimentary delivery in Tbilisi on orders over 1,500 ₾ — Use code</span>
+      <div class="topbar-copy" id="topbar-copy">
+        <span id="topbar-promo-prefix">Complimentary delivery across Georgia on orders over 1,500 ₾ — Use code</span>
         <button type="button" class="topbar-code" id="topbar-copy-code" aria-label="Copy promo code NOVA20">NOVA20</button>
-        <span>for 20% off</span>
+        <span id="topbar-promo-suffix">for 20% off</span>
       </div>
       <div class="topbar-meta">
         <span>Chavchavadze Ave 24, Tbilisi</span>
@@ -3658,7 +3801,7 @@
   </header>
 
   <!-- Mobile Search Bar -->
-  <div class="mobile-search-bar" id="mobile-search-bar" aria-hidden="true">
+  <div class="mobile-search-bar" id="mobile-search-bar" aria-hidden="true" inert>
     <div class="search-box">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
       <label for="mobile-search-input" class="sr-only">Search products</label>
@@ -3860,20 +4003,21 @@
     <!-- Special Offers & Live Countdown -->
     <section class="section" id="offers">
       <div class="container">
-        <div class="offer-banner reveal">
+        <div class="offer-banner reveal" id="offer-banner">
           <div class="offer-body">
-            <span class="offer-eyebrow">Limited Seasonal Event</span>
-            <h2 class="offer-title">Save 20% Sitewide With Code NOVA20</h2>
-            <p class="offer-desc">Upgrade your studio, desk, or pocket flagship before the event timer expires. Stackable with official warranty and express courier delivery across Georgia.</p>
+            <span class="offer-eyebrow" id="offer-eyebrow">Limited Seasonal Event</span>
+            <h2 class="offer-title" id="offer-title">Save 20% Sitewide With Code NOVA20</h2>
+            <p class="offer-desc" id="offer-desc">Upgrade your studio, desk, or pocket flagship before the event timer expires. Stackable with official warranty and express courier delivery across Georgia.</p>
             <div class="countdown-grid" id="offer-countdown" role="timer" aria-live="off" aria-label="Special offer countdown">
-              <div class="countdown-cell"><span class="countdown-num tabular" id="cd-days">02</span><span class="countdown-lbl">Days</span></div>
-              <div class="countdown-cell"><span class="countdown-num tabular" id="cd-hours">14</span><span class="countdown-lbl">Hours</span></div>
-              <div class="countdown-cell"><span class="countdown-num tabular" id="cd-mins">38</span><span class="countdown-lbl">Minutes</span></div>
-              <div class="countdown-cell"><span class="countdown-num tabular" id="cd-secs">59</span><span class="countdown-lbl">Seconds</span></div>
+              <div class="countdown-cell"><span class="countdown-num tabular" id="cd-days">00</span><span class="countdown-lbl">Days</span></div>
+              <div class="countdown-cell"><span class="countdown-num tabular" id="cd-hours">00</span><span class="countdown-lbl">Hours</span></div>
+              <div class="countdown-cell"><span class="countdown-num tabular" id="cd-mins">00</span><span class="countdown-lbl">Minutes</span></div>
+              <div class="countdown-cell"><span class="countdown-num tabular" id="cd-secs">00</span><span class="countdown-lbl">Seconds</span></div>
             </div>
+            <p class="offer-expired-note" id="offer-expired-note" hidden role="status"></p>
             <div class="offer-code-row">
               <button type="button" class="promo-copy-btn" id="btn-copy-promo">
-                <span>NOVA20</span>
+                <span id="btn-copy-promo-label">NOVA20</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
               </button>
               <button type="button" class="btn btn-primary" id="btn-apply-offer">Apply in Cart</button>
@@ -3922,7 +4066,7 @@
             </div>
             <div>
               <h3 class="trust-title">Same-Day Tbilisi Delivery</h3>
-              <p class="trust-desc">Order before 16:00 for same-day courier dispatch. Free nationwide shipping above 1,500 ₾.</p>
+              <p class="trust-desc">Order Mon–Sat before 16:00 (Asia/Tbilisi) for same-day dispatch in Tbilisi &amp; Rustavi. Free delivery on orders 1,500 ₾+ after discounts.</p>
             </div>
           </div>
           <div class="trust-item">
@@ -4147,7 +4291,7 @@
   <div class="overlay-backdrop" id="overlay-backdrop" aria-hidden="true"></div>
 
   <!-- Mobile Navigation Drawer -->
-  <aside class="drawer drawer-left" id="menu-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
+  <aside class="drawer drawer-left" id="menu-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true" inert>
     <div class="drawer-head">
       <span class="brand-wordmark" style="font-size:17px;">NOVA</span>
       <button type="button" class="icon-btn" data-close-all aria-label="Close navigation menu">
@@ -4158,7 +4302,7 @@
       <div class="mob-menu-list" id="mob-menu-categories"></div>
       <div class="mob-menu-list">
         <a href="#featured" class="mob-menu-link" data-menu-jump>Featured Hardware</a>
-        <a href="#offers" class="mob-menu-link" data-menu-jump>Seasonal Offers <span>NOVA20</span></a>
+        <a href="#offers" class="mob-menu-link" data-menu-jump>Seasonal Offers <span id="mob-offers-badge">NOVA20</span></a>
         <a href="#bestsellers" class="mob-menu-link" data-menu-jump>Best Sellers</a>
         <a href="#reviews" class="mob-menu-link" data-menu-jump>Customer Reviews</a>
         <a href="#faq" class="mob-menu-link" data-menu-jump>FAQ</a>
@@ -4171,7 +4315,7 @@
   </aside>
 
   <!-- Cart Drawer -->
-  <aside class="drawer drawer-right" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping cart" aria-hidden="true">
+  <aside class="drawer drawer-right" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping cart" aria-hidden="true" inert>
     <div class="drawer-head">
       <h2 class="drawer-title">Shopping Cart <span id="cart-drawer-count" style="color:var(--text-muted);font-weight:500;font-size:14px;">(0)</span></h2>
       <button type="button" class="icon-btn" data-close-all aria-label="Close shopping cart">
@@ -4183,7 +4327,7 @@
   </aside>
 
   <!-- Wishlist Drawer -->
-  <aside class="drawer drawer-right" id="wishlist-drawer" role="dialog" aria-modal="true" aria-label="Wishlist" aria-hidden="true">
+  <aside class="drawer drawer-right" id="wishlist-drawer" role="dialog" aria-modal="true" aria-label="Wishlist" aria-hidden="true" inert>
     <div class="drawer-head">
       <h2 class="drawer-title">Wishlist <span id="wish-drawer-count" style="color:var(--text-muted);font-weight:500;font-size:14px;">(0)</span></h2>
       <button type="button" class="icon-btn" data-close-all aria-label="Close wishlist">
@@ -4195,7 +4339,7 @@
   </aside>
 
   <!-- Mobile Filter Sheet -->
-  <aside class="drawer-sheet" id="filter-sheet" role="dialog" aria-modal="true" aria-label="Filter products" aria-hidden="true">
+  <aside class="drawer-sheet" id="filter-sheet" role="dialog" aria-modal="true" aria-label="Filter products" aria-hidden="true" inert>
     <div class="drawer-head">
       <h2 class="drawer-title">Filter &amp; Sort</h2>
       <button type="button" class="icon-btn" data-close-all aria-label="Close filters">
@@ -4228,7 +4372,7 @@
   </aside>
 
   <!-- Product Detail Modal -->
-  <div class="modal-wrap" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title" aria-hidden="true">
+  <div class="modal-wrap" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title" aria-hidden="true" inert>
     <div class="modal-dialog">
       <button type="button" class="modal-close-abs" data-close-all aria-label="Close product details">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -4238,7 +4382,7 @@
   </div>
 
   <!-- Checkout Modal -->
-  <div class="modal-wrap" id="checkout-modal" role="dialog" aria-modal="true" aria-label="Checkout" aria-hidden="true">
+  <div class="modal-wrap" id="checkout-modal" role="dialog" aria-modal="true" aria-label="Checkout" aria-hidden="true" inert>
     <div class="modal-dialog checkout-dialog">
       <button type="button" class="modal-close-abs" data-close-all aria-label="Close checkout">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -4248,7 +4392,7 @@
   </div>
 
   <!-- Info / Policy Modal -->
-  <div class="modal-wrap" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-heading" aria-hidden="true">
+  <div class="modal-wrap" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-heading" aria-hidden="true" inert>
     <div class="modal-dialog info-dialog">
       <button type="button" class="modal-close-abs" data-close-all aria-label="Close information dialog">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -4275,6 +4419,11 @@
       const SHIPPING_FEE_TETRI = 15 * TETRI_PER_GEL;
       const PROMO_CODE_VALID = 'NOVA20';
       const PROMO_DISCOUNT_PCT = 20;
+      const PROMO_EXPIRES_ISO = '2026-12-25T23:59:59+04:00'; // Single fixed expiration (Asia/Tbilisi)
+      const PROMO_EXPIRES_AT = Date.parse(PROMO_EXPIRES_ISO);
+      const STORE_TIMEZONE = 'Asia/Tbilisi';
+      const DELIVERY_CUTOFF_HOUR = 16;
+      const SUPPORTED_CITIES = ['Tbilisi', 'Batumi', 'Kutaisi', 'Rustavi', 'Zugdidi', 'Other'];
       const MAX_ITEM_QTY = 20;
 
       const CATEGORIES = [
@@ -5190,15 +5339,227 @@
         return Array.from(merged.values());
       }
 
+      const WEEKDAY_MAP = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+
+      function getTbilisiNowParts(date = new Date()) {
+        const dtf = new Intl.DateTimeFormat('en-US', {
+          timeZone: STORE_TIMEZONE,
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          weekday: 'short',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hourCycle: 'h23'
+        });
+        const map = {};
+        dtf.formatToParts(date).forEach((part) => {
+          if (part.type !== 'literal') map[part.type] = part.value;
+        });
+        const hour = Number(map.hour) === 24 ? 0 : Number(map.hour);
+        return {
+          year: Number(map.year),
+          month: Number(map.month),
+          day: Number(map.day),
+          weekday: WEEKDAY_MAP[map.weekday] ?? 0,
+          hour,
+          minute: Number(map.minute),
+          second: Number(map.second)
+        };
+      }
+
+      function formatCalendarDateUTC(year, month, day, includeYear = false) {
+        const opts = { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric' };
+        if (includeYear) opts.year = 'numeric';
+        return new Intl.DateTimeFormat('en-US', opts).format(new Date(Date.UTC(year, month - 1, day)));
+      }
+
+      function addCalendarDays(year, month, day, offset) {
+        const dt = new Date(Date.UTC(year, month - 1, day + offset));
+        return {
+          year: dt.getUTCFullYear(),
+          month: dt.getUTCMonth() + 1,
+          day: dt.getUTCDate(),
+          weekday: dt.getUTCDay()
+        };
+      }
+
+      function nextBusinessDayUTC(year, month, day, businessDaysToAdd) {
+        let cur = { year, month, day, weekday: new Date(Date.UTC(year, month - 1, day)).getUTCDay() };
+        let remaining = businessDaysToAdd;
+        while (remaining > 0) {
+          cur = addCalendarDays(cur.year, cur.month, cur.day, 1);
+          if (cur.weekday !== 0) remaining -= 1; // Mon–Sat delivery schedule; skip Sundays
+        }
+        return cur;
+      }
+
+      function getDeliveryEstimate(city, nowDate = new Date()) {
+        const now = getTbilisiNowParts(nowDate);
+        const safeCity = SUPPORTED_CITIES.includes(city) ? city : 'Other';
+        const isSameDayCity = safeCity === 'Tbilisi' || safeCity === 'Rustavi';
+        const canDispatchToday = now.weekday !== 0 && now.hour < DELIVERY_CUTOFF_HOUR;
+
+        const dispatchDay = canDispatchToday
+          ? { year: now.year, month: now.month, day: now.day, weekday: now.weekday }
+          : nextBusinessDayUTC(now.year, now.month, now.day, 1);
+
+        const isTodayDispatch = dispatchDay.year === now.year &&
+          dispatchDay.month === now.month &&
+          dispatchDay.day === now.day;
+
+        const tomorrow = addCalendarDays(now.year, now.month, now.day, 1);
+        const isTomorrowDispatch = dispatchDay.year === tomorrow.year &&
+          dispatchDay.month === tomorrow.month &&
+          dispatchDay.day === tomorrow.day;
+
+        const includeDispatchYear = dispatchDay.year !== now.year;
+        const dispatchDateStr = formatCalendarDateUTC(dispatchDay.year, dispatchDay.month, dispatchDay.day, includeDispatchYear);
+        const dispatchWord = isTodayDispatch ? `Today (${dispatchDateStr})` : isTomorrowDispatch ? `Tomorrow (${dispatchDateStr})` : dispatchDateStr;
+
+        if (isSameDayCity) {
+          const label = `${dispatchWord} before 21:00`;
+          return {
+            city: safeCity,
+            label,
+            shortLabel: isTodayDispatch ? 'Today before 21:00' : `${dispatchDateStr} before 21:00`,
+            optionLabel: `${safeCity} (${isTodayDispatch ? 'Same-Day' : isTomorrowDispatch ? 'Tomorrow' : dispatchDateStr})`,
+            dispatchWord,
+            isSameDay: isTodayDispatch,
+            tz: STORE_TIMEZONE
+          };
+        }
+
+        const minDays = (safeCity === 'Batumi' || safeCity === 'Kutaisi') ? 1 : 2;
+        const maxDays = minDays + 1;
+        // If order missed cutoff / Sunday, dispatchDay already moved to next Mon–Sat business day.
+        // Courier transit begins from dispatchDay; regional delivery is Mon–Sat.
+        const startDay = nextBusinessDayUTC(dispatchDay.year, dispatchDay.month, dispatchDay.day, minDays);
+        const endDay = nextBusinessDayUTC(dispatchDay.year, dispatchDay.month, dispatchDay.day, maxDays);
+        const rangeStr = `${formatCalendarDateUTC(startDay.year, startDay.month, startDay.day, startDay.year !== now.year)} – ${formatCalendarDateUTC(endDay.year, endDay.month, endDay.day, endDay.year !== now.year)}`;
+        return {
+          city: safeCity,
+          label: `${rangeStr} (${minDays}–${maxDays} delivery days)`,
+          shortLabel: rangeStr,
+          optionLabel: `${safeCity} (${minDays}–${maxDays} delivery days)`,
+          dispatchWord,
+          isSameDay: false,
+          tz: STORE_TIMEZONE
+        };
+      }
+
+      function validateCardExpiry(rawValue, nowDate = new Date()) {
+        const cleaned = String(rawValue || '').trim();
+        const match = /^(0[1-9]|1[0-2])\/(\d{2})$/.exec(cleaned);
+        if (!match) {
+          return { valid: false, error: 'Enter a valid expiry date in MM/YY format.' };
+        }
+        const expMonth = Number(match[1]);
+        const expYearFull = 2000 + Number(match[2]);
+        const now = getTbilisiNowParts(nowDate);
+        if (expYearFull < now.year || (expYearFull === now.year && expMonth < now.month)) {
+          return { valid: false, error: 'This card has expired.' };
+        }
+        return { valid: true, error: '', month: expMonth, year: expYearFull };
+      }
+
+      function generateOrderId(date = new Date()) {
+        const year = getTbilisiNowParts(date).year;
+        let suffix = '';
+        if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+          suffix = crypto.randomUUID().replace(/-/g, '').slice(0, 8).toUpperCase();
+        } else if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+          const buf = new Uint32Array(2);
+          crypto.getRandomValues(buf);
+          suffix = (buf[0].toString(16).padStart(8, '0') + buf[1].toString(16).padStart(8, '0')).slice(0, 8).toUpperCase();
+        } else {
+          suffix = `${Date.now().toString(36).slice(-4)}${Math.random().toString(36).slice(2, 6)}`.toUpperCase();
+        }
+        return `NV-${year}-${suffix}`;
+      }
+
+      function isPromoExpired(nowMs = Date.now()) {
+        return Number.isNaN(PROMO_EXPIRES_AT) || nowMs >= PROMO_EXPIRES_AT;
+      }
+
+      function formatPromoExpiryLabel() {
+        return new Intl.DateTimeFormat('en-US', {
+          timeZone: STORE_TIMEZONE,
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          hourCycle: 'h23'
+        }).format(new Date(PROMO_EXPIRES_AT)) + ` (${STORE_TIMEZONE})`;
+      }
+
+      function wishlistKey(id, variant) {
+        return `${id}::${variant}`;
+      }
+
+      function sanitizeStoredWishlist(rawWishlist) {
+        if (!Array.isArray(rawWishlist)) return [];
+        const seen = new Set();
+        const result = [];
+        rawWishlist.forEach((entry) => {
+          let id = null;
+          let rawVariant = null;
+          if (typeof entry === 'string') {
+            id = entry;
+          } else if (entry && typeof entry === 'object') {
+            id = entry.id;
+            rawVariant = entry.variant;
+          }
+          const p = productById(id);
+          if (!p) return;
+          const variant = typeof rawVariant === 'string' && p.variants.includes(rawVariant)
+            ? rawVariant
+            : p.variants[0];
+          const key = wishlistKey(p.id, variant);
+          if (seen.has(key)) return;
+          seen.add(key);
+          result.push({ id: p.id, variant });
+        });
+        return result;
+      }
+
+      function findWishlistIndex(productId, variant) {
+        const p = productById(productId);
+        if (!p) return -1;
+        const chosenVariant = typeof variant === 'string' && p.variants.includes(variant)
+          ? variant
+          : p.variants[0];
+        return state.wishlist.findIndex((item) => item.id === productId && item.variant === chosenVariant);
+      }
+
+      function hasWishlistItem(productId, variant) {
+        return findWishlistIndex(productId, variant) >= 0;
+      }
+
+      // Per-button timers and canonical markup for Add to Cart race-condition safety
+      const addBtnTimers = new WeakMap();
+      const addBtnOriginalHTML = new WeakMap();
+
       const rawCartSnapshot = JSON.stringify(state.cart);
       state.cart = sanitizeStoredCart(state.cart);
       if (JSON.stringify(state.cart) !== rawCartSnapshot) {
         storage.set('nova_cart', state.cart);
       }
-      state.wishlist = Array.isArray(state.wishlist)
-        ? Array.from(new Set(state.wishlist.filter((id) => Boolean(productById(id)))))
-        : [];
-      if (state.promo !== PROMO_CODE_VALID) state.promo = null;
+
+      const rawWishSnapshot = JSON.stringify(state.wishlist);
+      state.wishlist = sanitizeStoredWishlist(state.wishlist);
+      if (JSON.stringify(state.wishlist) !== rawWishSnapshot) {
+        storage.set('nova_wishlist', state.wishlist);
+      }
+
+      try { localStorage.removeItem('nova_countdown_end'); } catch (e) {}
+
+      if (state.promo !== PROMO_CODE_VALID || isPromoExpired()) {
+        state.promo = null;
+        storage.set('nova_promo', null);
+      }
 
       /* ===================================================================
          HELPERS (Integer Tetri Currency Arithmetic: 1 GEL = 100 tetri)
@@ -5235,13 +5596,13 @@
       function persistWishlist() { storage.set('nova_wishlist', state.wishlist); }
       function persistPromo() { storage.set('nova_promo', state.promo); }
 
-      function getCartTotals() {
+      function getCartTotals(nowMs = Date.now()) {
         const subtotalTetri = state.cart.reduce((sum, item) => {
           const p = productById(item.id);
           return p ? sum + gelToTetri(p.price) * item.qty : sum;
         }, 0);
         const count = state.cart.reduce((sum, item) => sum + item.qty, 0);
-        const promoActive = state.promo === PROMO_CODE_VALID;
+        const promoActive = state.promo === PROMO_CODE_VALID && !isPromoExpired(nowMs);
         const discountTetri = promoActive
           ? Math.round((subtotalTetri * PROMO_DISCOUNT_PCT) / 100)
           : 0;
@@ -5375,7 +5736,8 @@
          CARD TEMPLATE
       =================================================================== */
       function createProductCardHTML(p) {
-        const inWish = state.wishlist.includes(p.id);
+        const defaultVariant = p.variants[0];
+        const inWish = hasWishlistItem(p.id, defaultVariant);
         const savePct = p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
         const badgeHTML = savePct > 0
           ? `<span class="badge badge-sale">-${savePct}%</span>`
@@ -5392,7 +5754,8 @@
               <div class="card-floating-actions">
                 <button type="button" class="card-icon-btn ${inWish ? 'wish-active' : ''}"
                         data-toggle-wish="${esc(p.id)}"
-                        aria-label="${inWish ? 'Remove from wishlist' : 'Save to wishlist'}: ${esc(p.name)}"
+                        data-wish-variant="${esc(defaultVariant)}"
+                        aria-label="${inWish ? 'Remove from wishlist' : 'Save to wishlist'}: ${esc(p.name)} (${esc(defaultVariant)})"
                         aria-pressed="${inWish}">
                   ${ICONS.heart}
                 </button>
@@ -5603,11 +5966,15 @@
       function refreshWishButtonsOnPage() {
         $$('[data-toggle-wish]').forEach((btn) => {
           const id = btn.dataset.toggleWish;
-          const active = state.wishlist.includes(id);
+          const p = productById(id);
+          if (!p) return;
+          const variant = btn.dataset.wishVariant && p.variants.includes(btn.dataset.wishVariant)
+            ? btn.dataset.wishVariant
+            : p.variants[0];
+          const active = hasWishlistItem(id, variant);
           btn.classList.toggle('wish-active', active);
           btn.setAttribute('aria-pressed', String(active));
-          const p = productById(id);
-          if (p) btn.setAttribute('aria-label', `${active ? 'Remove from wishlist' : 'Save to wishlist'}: ${p.name}`);
+          btn.setAttribute('aria-label', `${active ? 'Remove from wishlist' : 'Save to wishlist'}: ${p.name} (${variant})`);
         });
       }
 
@@ -5656,20 +6023,55 @@
         }).join('');
       }
 
+      function getDynamicFAQs() {
+        const tbilisiEta = getDeliveryEstimate('Tbilisi');
+        const batumiEta = getDeliveryEstimate('Batumi');
+        const zugdidiEta = getDeliveryEstimate('Zugdidi');
+        const promoExpired = isPromoExpired();
+        const expiryStr = formatPromoExpiryLabel();
+
+        return FAQS.map((item, idx) => {
+          if (idx === 0) {
+            return {
+              q: item.q,
+              a: `Orders placed Monday–Saturday before 16:00 (${STORE_TIMEZONE}) qualify for same-day courier delivery in Tbilisi and Rustavi (Sundays excluded). Next estimated delivery right now: Tbilisi — ${tbilisiEta.label}; Batumi/Kutaisi — ${batumiEta.shortLabel}; Zugdidi/other cities — ${zugdidiEta.shortLabel}. Delivery is complimentary on orders of 1,500 ₾ or more after discounts, or a flat 15 ₾ below that threshold.`
+            };
+          }
+          if (idx === 1) {
+            return {
+              q: item.q,
+              a: promoExpired
+                ? `The seasonal ${PROMO_CODE_VALID} (${PROMO_DISCOUNT_PCT}% off) promotion expired on ${expiryStr} and can no longer be applied. Watch the NOVA Dispatch newsletter for upcoming promotional events.`
+                : `Add any products to your shopping cart, open the Cart Drawer, enter ${PROMO_CODE_VALID} in the promo code box, and select Apply. The ${PROMO_DISCOUNT_PCT}% discount is deducted immediately from your subtotal before checkout and carried through to your order confirmation. Valid through ${expiryStr}.`
+            };
+          }
+          return item;
+        });
+      }
+
       function renderFAQs() {
-        $('#faq-list').innerHTML = FAQS.map((item, idx) => `
-          <div class="faq-item ${idx === 0 ? 'open' : ''}">
-            <button type="button" class="faq-trigger" aria-expanded="${idx === 0}" aria-controls="faq-panel-${idx}" id="faq-btn-${idx}">
+        const prevOpen = new Set();
+        $$('.faq-item.open .faq-trigger').forEach((btn) => prevOpen.add(btn.id));
+        const hasExisting = prevOpen.size > 0 || $$('.faq-item').length > 0;
+        const list = getDynamicFAQs();
+
+        $('#faq-list').innerHTML = list.map((item, idx) => {
+          const id = `faq-btn-${idx}`;
+          const open = hasExisting ? prevOpen.has(id) : idx === 0;
+          return `
+          <div class="faq-item ${open ? 'open' : ''}">
+            <button type="button" class="faq-trigger" aria-expanded="${open}" aria-controls="faq-panel-${idx}" id="${id}">
               <span>${esc(item.q)}</span>
               <span class="faq-icon" aria-hidden="true">${ICONS.plus}</span>
             </button>
-            <div class="faq-panel" id="faq-panel-${idx}" role="region" aria-labelledby="faq-btn-${idx}">
+            <div class="faq-panel" id="faq-panel-${idx}" role="region" aria-labelledby="${id}">
               <div class="faq-panel-inner">
                 <p class="faq-answer">${esc(item.a)}</p>
               </div>
             </div>
           </div>
-        `).join('');
+        `;
+        }).join('');
 
         $$('.faq-trigger').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -5730,13 +6132,21 @@
         }
 
         if (sourceBtn) {
-          const origHTML = sourceBtn.innerHTML;
+          if (!addBtnOriginalHTML.has(sourceBtn)) {
+            addBtnOriginalHTML.set(sourceBtn, sourceBtn.innerHTML);
+          }
+          const prevTimer = addBtnTimers.get(sourceBtn);
+          if (prevTimer) clearTimeout(prevTimer);
+
           sourceBtn.classList.add('added');
           sourceBtn.innerHTML = `${ICONS.check}<span>Added</span>`;
-          setTimeout(() => {
+
+          const timerId = setTimeout(() => {
             sourceBtn.classList.remove('added');
-            sourceBtn.innerHTML = origHTML;
+            sourceBtn.innerHTML = addBtnOriginalHTML.get(sourceBtn) || `${ICONS.bag}<span>Add</span>`;
+            addBtnTimers.delete(sourceBtn);
           }, 1100);
+          addBtnTimers.set(sourceBtn, timerId);
         }
         return { ok: true, added: allowedAdd, capped, atLimit: newQty >= MAX_ITEM_QTY };
       }
@@ -5792,34 +6202,69 @@
         if (p) showToast(`Removed ${p.name}`, 'info');
       }
 
-      function toggleWishlist(productId) {
+      function toggleWishlist(productId, variant = null) {
         const p = productById(productId);
         if (!p) return;
-        const idx = state.wishlist.indexOf(productId);
+        const chosenVariant = typeof variant === 'string' && p.variants.includes(variant)
+          ? variant
+          : p.variants[0];
+        const idx = findWishlistIndex(productId, chosenVariant);
         if (idx >= 0) {
           state.wishlist.splice(idx, 1);
-          showToast(`Removed ${p.name} from wishlist`, 'info');
+          showToast(`Removed ${p.name} (${chosenVariant}) from wishlist`, 'info');
         } else {
-          state.wishlist.unshift(productId);
-          showToast(`Saved ${p.name} to wishlist`, 'success');
+          state.wishlist.unshift({ id: p.id, variant: chosenVariant });
+          showToast(`Saved ${p.name} (${chosenVariant}) to wishlist`, 'success');
         }
         persistWishlist();
         updateBadges();
         refreshWishButtonsOnPage();
         renderWishlistDrawer();
-        if (state.detailProductId === productId) {
+        if (state.detailProductId === productId && state.detailVariant === chosenVariant) {
           const wb = $('#detail-wish-btn');
           if (wb) {
-            const active = state.wishlist.includes(productId);
+            const active = hasWishlistItem(productId, chosenVariant);
             wb.setAttribute('aria-pressed', String(active));
             wb.innerHTML = `${ICONS.heart}<span>${active ? 'Saved' : 'Save'}</span>`;
           }
         }
       }
 
+      function moveWishlistItemToCart(productId, variant = null) {
+        const p = productById(productId);
+        if (!p) return false;
+        const chosenVariant = typeof variant === 'string' && p.variants.includes(variant)
+          ? variant
+          : p.variants[0];
+        const wishIdx = findWishlistIndex(productId, chosenVariant);
+        if (wishIdx < 0) return false;
+
+        const res = addToCart(productId, 1, chosenVariant, null, { silent: true });
+        if (res && res.ok && res.added > 0) {
+          state.wishlist.splice(wishIdx, 1);
+          persistWishlist();
+          updateBadges();
+          refreshWishButtonsOnPage();
+          renderWishlistDrawer();
+          showToast(`Moved ${p.name} (${chosenVariant}) to cart`, 'success');
+          openOverlay('cart-drawer');
+          return true;
+        }
+        showToast(
+          `Cannot move ${p.name} (${chosenVariant}) — maximum quantity of ${MAX_ITEM_QTY} reached`,
+          'warning'
+        );
+        return false;
+      }
+
       function renderCartDrawer() {
         const body = $('#cart-drawer-body');
         const foot = $('#cart-drawer-foot');
+        const promoExpired = isPromoExpired();
+        if (promoExpired && state.promo) {
+          state.promo = null;
+          persistPromo();
+        }
 
         if (state.cart.length === 0) {
           body.innerHTML = `
@@ -5886,20 +6331,30 @@
           }).join('')}
         `;
 
-        foot.innerHTML = `
-          ${promoActive ? `
+        const promoSectionHTML = promoActive
+          ? `
             <div class="promo-active-pill">
               <span>${ICONS.check} Code ${PROMO_CODE_VALID} applied (-${PROMO_DISCOUNT_PCT}%)</span>
               <button type="button" id="btn-remove-promo" style="color:inherit;text-decoration:underline;font-size:11.5px;">Remove</button>
             </div>
-          ` : `
-            <form class="cart-promo-form" id="cart-promo-form" novalidate>
-              <label for="cart-promo-input" class="sr-only">Discount code</label>
-              <input type="text" id="cart-promo-input" class="field-input" placeholder="Promo code (NOVA20)" autocomplete="off" />
-              <button type="submit" class="btn btn-outline btn-sm" style="height:38px;">Apply</button>
-            </form>
-            <span class="field-error" id="cart-promo-error" role="alert" style="margin-top:-6px;margin-bottom:8px;"></span>
-          `}
+          `
+          : promoExpired
+            ? `
+              <p class="offer-expired-note" id="cart-promo-expired" role="status" style="margin:0 0 10px;">
+                Seasonal promo code <strong>${PROMO_CODE_VALID}</strong> expired on ${esc(formatPromoExpiryLabel())}.
+              </p>
+            `
+            : `
+              <form class="cart-promo-form" id="cart-promo-form" novalidate>
+                <label for="cart-promo-input" class="sr-only">Discount code</label>
+                <input type="text" id="cart-promo-input" class="field-input" placeholder="Promo code (${PROMO_CODE_VALID})" autocomplete="off" />
+                <button type="submit" class="btn btn-outline btn-sm" style="height:38px;">Apply</button>
+              </form>
+              <span class="field-error" id="cart-promo-error" role="alert" style="margin-top:-6px;margin-bottom:8px;"></span>
+            `;
+
+        foot.innerHTML = `
+          ${promoSectionHTML}
           <div class="summary-lines tabular">
             <div class="summary-line"><span>Subtotal</span><span>${formatTetri(subtotalTetri)}</span></div>
             ${discountTetri > 0 ? `<div class="summary-line discount"><span>Discount (${PROMO_CODE_VALID})</span><span>−${formatTetri(discountTetri)}</span></div>` : ''}
@@ -5913,6 +6368,11 @@
         if (promoForm) {
           promoForm.addEventListener('submit', (e) => {
             e.preventDefault();
+            if (isPromoExpired()) {
+              syncPromoExpirationUI();
+              showToast(`Promo code ${PROMO_CODE_VALID} has expired`, 'warning');
+              return;
+            }
             const code = $('#cart-promo-input').value.trim().toUpperCase();
             if (code === PROMO_CODE_VALID) {
               state.promo = PROMO_CODE_VALID;
@@ -5955,8 +6415,8 @@
           return;
         }
 
-        body.innerHTML = state.wishlist.map((id) => {
-          const p = productById(id);
+        body.innerHTML = state.wishlist.map((entry) => {
+          const p = productById(entry.id);
           if (!p) return '';
           return `
             <div class="cart-item">
@@ -5964,14 +6424,14 @@
               <div style="min-width:0;">
                 <div class="cart-item-top">
                   <div style="min-width:0;">
-                    <div class="cart-item-name" style="cursor:pointer;" data-quick-view="${esc(p.id)}">${esc(p.name)}</div>
-                    <div class="cart-item-variant tabular">${esc(p.brand)} · ${formatGEL(p.price)}</div>
+                    <div class="cart-item-name" style="cursor:pointer;" data-quick-view="${esc(p.id)}" data-quick-variant="${esc(entry.variant)}">${esc(p.name)}</div>
+                    <div class="cart-item-variant tabular">${esc(entry.variant)} · ${esc(p.brand)} · ${formatGEL(p.price)}</div>
                   </div>
-                  <button type="button" class="cart-item-remove" data-toggle-wish="${esc(p.id)}" aria-label="Remove ${esc(p.name)} from wishlist">${ICONS.trash}</button>
+                  <button type="button" class="cart-item-remove" data-toggle-wish="${esc(p.id)}" data-wish-variant="${esc(entry.variant)}" aria-label="Remove ${esc(p.name)} (${esc(entry.variant)}) from wishlist">${ICONS.trash}</button>
                 </div>
                 <div style="display:flex;gap:8px;margin-top:10px;">
-                  <button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-wish-to-cart="${esc(p.id)}">Move to Cart</button>
-                  <button type="button" class="btn btn-outline btn-sm" data-quick-view="${esc(p.id)}">Specs</button>
+                  <button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-wish-to-cart="${esc(p.id)}" data-wish-variant="${esc(entry.variant)}">Move to Cart</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-quick-view="${esc(p.id)}" data-quick-variant="${esc(entry.variant)}">Specs</button>
                 </div>
               </div>
             </div>
@@ -5996,8 +6456,8 @@
         $('#btn-wish-add-all').addEventListener('click', () => {
           let addedCount = 0;
           let limitCount = 0;
-          state.wishlist.forEach((id) => {
-            const res = addToCart(id, 1, null, null, { silent: true });
+          state.wishlist.forEach((entry) => {
+            const res = addToCart(entry.id, 1, entry.variant, null, { silent: true });
             if (res.added > 0) addedCount += res.added;
             else if (res.atLimit) limitCount += 1;
           });
@@ -6013,9 +6473,37 @@
       }
 
       /* ===================================================================
-         OVERLAY / MODAL MANAGER (Focus return & Escape handling)
+         OVERLAY / MODAL MANAGER (Inert isolation, focus return & Escape)
       =================================================================== */
       const OVERLAY_IDS = ['menu-drawer', 'cart-drawer', 'wishlist-drawer', 'filter-sheet', 'product-modal', 'checkout-modal', 'info-modal'];
+      const BACKGROUND_LANDMARKS = ['body > a.sr-only', '#topbar', '#site-header', '#main-content', '.site-footer', '.mobile-bottom-nav'];
+
+      function getActiveOverlayId() {
+        return OVERLAY_IDS.find((id) => {
+          const el = document.getElementById(id);
+          return el && el.classList.contains('open');
+        }) || null;
+      }
+
+      function setBackgroundInert(isInert) {
+        BACKGROUND_LANDMARKS.forEach((sel) => {
+          const el = $(sel);
+          if (!el) return;
+          if (isInert) {
+            el.setAttribute('inert', '');
+          } else {
+            el.removeAttribute('inert');
+          }
+        });
+        const mobBar = $('#mobile-search-bar');
+        if (mobBar) {
+          if (isInert || !mobBar.classList.contains('open')) {
+            mobBar.setAttribute('inert', '');
+          } else {
+            mobBar.removeAttribute('inert');
+          }
+        }
+      }
 
       function closeAllOverlays() {
         OVERLAY_IDS.forEach((id) => {
@@ -6023,27 +6511,40 @@
           if (el) {
             el.classList.remove('open');
             el.setAttribute('aria-hidden', 'true');
+            el.setAttribute('inert', '');
           }
         });
         $('#overlay-backdrop').classList.remove('open');
         $('#btn-open-menu').setAttribute('aria-expanded', 'false');
         document.body.style.overflow = '';
-        if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === 'function') {
-          state.lastFocusedEl.focus({ preventScroll: true });
-          state.lastFocusedEl = null;
+        setBackgroundInert(false);
+
+        const prev = state.lastFocusedEl;
+        state.lastFocusedEl = null;
+        if (prev && prev.isConnected && !prev.disabled && !prev.closest('[inert]') && typeof prev.focus === 'function') {
+          prev.focus({ preventScroll: true });
         }
       }
 
       function openOverlay(id) {
-        if (!state.lastFocusedEl && document.activeElement instanceof HTMLElement) {
-          state.lastFocusedEl = document.activeElement;
+        const currentActive = getActiveOverlayId();
+        if (!currentActive && !state.lastFocusedEl && document.activeElement instanceof HTMLElement) {
+          const inOverlay = OVERLAY_IDS.some((oid) => {
+            const ov = document.getElementById(oid);
+            return ov && ov.contains(document.activeElement);
+          });
+          if (!inOverlay) {
+            state.lastFocusedEl = document.activeElement;
+          }
         }
+        closeSearchDropdown();
         OVERLAY_IDS.forEach((oid) => {
           if (oid !== id) {
             const other = document.getElementById(oid);
             if (other) {
               other.classList.remove('open');
               other.setAttribute('aria-hidden', 'true');
+              other.setAttribute('inert', '');
             }
           }
         });
@@ -6051,26 +6552,41 @@
         if (!target) return;
         target.classList.add('open');
         target.setAttribute('aria-hidden', 'false');
+        target.removeAttribute('inert');
         $('#overlay-backdrop').classList.add('open');
-        if (id === 'menu-drawer') $('#btn-open-menu').setAttribute('aria-expanded', 'true');
+        $('#btn-open-menu').setAttribute('aria-expanded', String(id === 'menu-drawer'));
         document.body.style.overflow = 'hidden';
+        setBackgroundInert(true);
 
         const closeBtn = target.querySelector('[data-close-all]');
-        if (closeBtn) setTimeout(() => closeBtn.focus({ preventScroll: true }), 60);
+        if (closeBtn) {
+          setTimeout(() => {
+            if (target.classList.contains('open')) closeBtn.focus({ preventScroll: true });
+          }, 60);
+        }
       }
 
       /* ===================================================================
          PRODUCT DETAILS MODAL + GALLERY + SWIPE
       =================================================================== */
-      function openProductModal(productId) {
+      function getDetailPromoNoteText() {
+        return isPromoExpired()
+          ? `Official 2-year warranty in Georgia · Promo code ${PROMO_CODE_VALID} expired on ${formatPromoExpiryLabel()}.`
+          : `Official 2-year warranty in Georgia · Eligible for promo code ${PROMO_CODE_VALID} through ${formatPromoExpiryLabel()}.`;
+      }
+
+      function openProductModal(productId, initialVariant = null) {
         const p = productById(productId);
         if (!p) return;
+        const chosenVariant = typeof initialVariant === 'string' && p.variants.includes(initialVariant)
+          ? initialVariant
+          : p.variants[0];
         state.detailProductId = p.id;
         state.detailGalleryIdx = 0;
-        state.detailVariant = p.variants[0];
+        state.detailVariant = chosenVariant;
         state.detailQty = 1;
 
-        const inWish = state.wishlist.includes(p.id);
+        const inWish = hasWishlistItem(p.id, chosenVariant);
         const saveAmount = p.oldPrice ? p.oldPrice - p.price : 0;
 
         $('#product-modal-body').innerHTML = `
@@ -6106,7 +6622,7 @@
 
               <div class="detail-rating-row">
                 <span class="product-rating tabular">${ICONS.star} ${p.rating.toFixed(1)} <span style="color:var(--text-muted);font-weight:400;">(${p.reviews} reviews)</span></span>
-                <span class="stock-pill">In Stock · Ships Today</span>
+                <span class="stock-pill">${getDeliveryEstimate('Tbilisi').isSameDay ? 'In Stock · Ships Today' : `In Stock · Ships ${esc(getDeliveryEstimate('Tbilisi').dispatchWord)}`}</span>
               </div>
 
               <div class="detail-price-box tabular">
@@ -6119,8 +6635,8 @@
               <div>
                 <span class="form-label" style="margin-bottom:4px;">Finish / Configuration: <strong id="detail-variant-label" style="color:var(--text);">${esc(state.detailVariant)}</strong></span>
                 <div class="variant-row">
-                  ${p.variants.map((v, i) => `
-                    <button type="button" class="variant-btn ${i === 0 ? 'active' : ''}" data-select-variant="${esc(v)}">${esc(v)}</button>
+                  ${p.variants.map((v) => `
+                    <button type="button" class="variant-btn ${v === state.detailVariant ? 'active' : ''}" data-select-variant="${esc(v)}">${esc(v)}</button>
                   `).join('')}
                 </div>
               </div>
@@ -6132,7 +6648,7 @@
                   <button type="button" class="qty-btn" id="detail-qty-inc" style="width:38px;height:44px;" aria-label="Increase quantity">${ICONS.plus}</button>
                 </div>
                 <button type="button" class="btn btn-primary" id="detail-add-btn" style="flex:1;">${ICONS.bag}<span>Add to Cart</span></button>
-                <button type="button" class="btn btn-outline" id="detail-wish-btn" aria-pressed="${inWish}">${ICONS.heart}<span>${inWish ? 'Saved' : 'Save'}</span></button>
+                <button type="button" class="btn btn-outline" id="detail-wish-btn" aria-pressed="${inWish}" aria-label="${inWish ? 'Remove from wishlist' : 'Save to wishlist'}: ${esc(p.name)} (${esc(state.detailVariant)})">${ICONS.heart}<span>${inWish ? 'Saved' : 'Save'}</span></button>
               </div>
 
               <div>
@@ -6143,7 +6659,7 @@
                   `).join('')}
                 </div>
               </div>
-              <p style="font-size:12px;color:var(--text-muted);">Official 2-year warranty in Georgia · Eligible for promo code <strong style="color:var(--accent);">NOVA20</strong> at checkout.</p>
+              <p id="detail-promo-note" style="font-size:12px;color:var(--text-muted);">${esc(getDetailPromoNoteText())}</p>
             </div>
           </div>
         `;
@@ -6178,11 +6694,21 @@
           }
         }, { passive: true });
 
+        const syncDetailWishUI = () => {
+          const wb = $('#detail-wish-btn');
+          if (!wb) return;
+          const active = hasWishlistItem(p.id, state.detailVariant);
+          wb.setAttribute('aria-pressed', String(active));
+          wb.setAttribute('aria-label', `${active ? 'Remove from wishlist' : 'Save to wishlist'}: ${p.name} (${state.detailVariant})`);
+          wb.innerHTML = `${ICONS.heart}<span>${active ? 'Saved' : 'Save'}</span>`;
+        };
+
         $$('[data-select-variant]').forEach((vb) => {
           vb.addEventListener('click', () => {
             state.detailVariant = vb.dataset.selectVariant;
             $('#detail-variant-label').textContent = state.detailVariant;
             $$('[data-select-variant]').forEach((x) => x.classList.toggle('active', x === vb));
+            syncDetailWishUI();
           });
         });
 
@@ -6219,7 +6745,7 @@
           addToCart(p.id, state.detailQty, state.detailVariant);
           openOverlay('cart-drawer');
         });
-        $('#detail-wish-btn').addEventListener('click', () => toggleWishlist(p.id));
+        $('#detail-wish-btn').addEventListener('click', () => toggleWishlist(p.id, state.detailVariant));
 
         openOverlay('product-modal');
       }
@@ -6227,18 +6753,60 @@
       /* ===================================================================
          CHECKOUT MODAL + VALIDATION + ORDER SUCCESS
       =================================================================== */
+      function buildCheckoutSummaryLinesHTML(totals) {
+        return `
+          <div class="summary-line"><span>Subtotal</span><span>${formatTetri(totals.subtotalTetri)}</span></div>
+          ${totals.discountTetri > 0 ? `<div class="summary-line discount"><span>Promo (${PROMO_CODE_VALID})</span><span>−${formatTetri(totals.discountTetri)}</span></div>` : ''}
+          <div class="summary-line"><span>Delivery</span><span>${totals.shippingTetri === 0 ? 'Free' : formatTetri(totals.shippingTetri)}</span></div>
+          <div class="summary-line total"><span>Total Due</span><span>${formatTetri(totals.totalTetri)}</span></div>
+        `;
+      }
+
+      function buildCheckoutPromoHintHTML(totals) {
+        if (totals.promoActive) {
+          return `${PROMO_DISCOUNT_PCT}% promo code applied automatically.`;
+        }
+        if (isPromoExpired()) {
+          return `Seasonal promo code <strong>${PROMO_CODE_VALID}</strong> expired on ${esc(formatPromoExpiryLabel())}.`;
+        }
+        return `Tip: Close checkout and apply code <strong>${PROMO_CODE_VALID}</strong> in your cart for ${PROMO_DISCOUNT_PCT}% off.`;
+      }
+
+      function syncCheckoutTotalsIfOpen() {
+        const modal = $('#checkout-modal');
+        const form = $('#checkout-form');
+        if (!modal || !modal.classList.contains('open') || !form) return;
+        const totals = getCartTotals();
+        const lines = $('#co-summary-lines');
+        if (lines) lines.innerHTML = buildCheckoutSummaryLinesHTML(totals);
+        const submitBtn = $('#co-submit-btn');
+        if (submitBtn) submitBtn.textContent = `Confirm Simulated Order · ${formatTetri(totals.totalTetri)}`;
+        const hint = $('#co-promo-hint');
+        if (hint) {
+          hint.style.color = totals.promoActive ? 'var(--success)' : 'var(--text-muted)';
+          hint.innerHTML = buildCheckoutPromoHintHTML(totals);
+        }
+      }
+
       function openCheckoutModal() {
         if (state.cart.length === 0) {
           showToast('Add a product before checking out', 'info');
           return;
         }
-        const {
-          subtotalTetri,
-          discountTetri,
-          shippingTetri,
-          totalTetri,
-          promoActive
-        } = getCartTotals();
+        if (isPromoExpired() && state.promo) {
+          state.promo = null;
+          persistPromo();
+          renderCartDrawer();
+        }
+        const totals = getCartTotals();
+        const initialCity = 'Tbilisi';
+        const initialEta = getDeliveryEstimate(initialCity);
+        const nowParts = getTbilisiNowParts();
+        const expPlaceholder = `${String(nowParts.month).padStart(2, '0')}/${String((nowParts.year + 2) % 100).padStart(2, '0')}`;
+        const cityOptionsHTML = SUPPORTED_CITIES.map((city) => {
+          const est = getDeliveryEstimate(city);
+          return `<option value="${esc(city)}">${esc(est.optionLabel)}</option>`;
+        }).join('');
         state.paymentMethod = 'card';
 
         $('#checkout-modal-body').innerHTML = `
@@ -6251,37 +6819,33 @@
               <div class="form-grid-2">
                 <div class="form-field">
                   <label for="co-name" class="form-label">Full Name *</label>
-                  <input type="text" id="co-name" class="field-input" placeholder="Giorgi Beridze" required />
-                  <span class="field-error" id="err-name"></span>
+                  <input type="text" id="co-name" class="field-input" placeholder="Giorgi Beridze" aria-invalid="false" aria-describedby="err-name" required />
+                  <span class="field-error" id="err-name" role="alert"></span>
                 </div>
                 <div class="form-field">
                   <label for="co-phone" class="form-label">Phone Number *</label>
-                  <input type="tel" id="co-phone" class="field-input" placeholder="+995 599 12 34 56" required />
-                  <span class="field-error" id="err-phone"></span>
+                  <input type="tel" id="co-phone" class="field-input" placeholder="+995 599 12 34 56" aria-invalid="false" aria-describedby="err-phone" required />
+                  <span class="field-error" id="err-phone" role="alert"></span>
                 </div>
               </div>
               <div class="form-field">
                 <label for="co-email" class="form-label">Email Address *</label>
-                <input type="email" id="co-email" class="field-input" placeholder="name@domain.ge" required />
-                <span class="field-error" id="err-email"></span>
+                <input type="email" id="co-email" class="field-input" placeholder="name@domain.ge" aria-invalid="false" aria-describedby="err-email" required />
+                <span class="field-error" id="err-email" role="alert"></span>
               </div>
               <div class="form-grid-2">
                 <div class="form-field">
                   <label for="co-city" class="form-label">City *</label>
-                  <select id="co-city" class="field-input" required>
-                    <option value="Tbilisi">Tbilisi (Same-Day)</option>
-                    <option value="Batumi">Batumi (1–2 Days)</option>
-                    <option value="Kutaisi">Kutaisi (1–2 Days)</option>
-                    <option value="Rustavi">Rustavi (Same-Day)</option>
-                    <option value="Zugdidi">Zugdidi (2–3 Days)</option>
-                    <option value="Other">Other City in Georgia</option>
-                  </select>
+                  <select id="co-city" class="field-input" required>${cityOptionsHTML}</select>
                 </div>
                 <div class="form-field">
                   <label for="co-address" class="form-label">Street Address *</label>
-                  <input type="text" id="co-address" class="field-input" placeholder="Chavchavadze Ave 24, Apt 8" required />
-                  <span class="field-error" id="err-address"></span>
+                  <input type="text" id="co-address" class="field-input" placeholder="Chavchavadze Ave 24, Apt 8" aria-invalid="false" aria-describedby="err-address" required />
+                  <span class="field-error" id="err-address" role="alert"></span>
                 </div>
+              </div>
+              <div class="delivery-preview" id="co-delivery-preview" aria-live="polite">
+                Estimated delivery to ${esc(initialCity)}: <strong>${esc(initialEta.label)}</strong> (${STORE_TIMEZONE} time).
               </div>
 
               <div class="form-section-title">Payment Method</div>
@@ -6300,28 +6864,28 @@
                 </button>
               </div>
 
-              <div class="card-fields-wrap visible" id="card-fields-wrap">
+              <div class="card-fields-wrap visible" id="card-fields-wrap" aria-hidden="false">
                 <div class="form-field">
                   <label for="co-card" class="form-label">Card Number (demo only) *</label>
-                  <input type="text" id="co-card" class="field-input tabular" placeholder="4532 0150 9900 1234" maxlength="19" inputmode="numeric" />
-                  <span class="field-error" id="err-card"></span>
+                  <input type="text" id="co-card" class="field-input tabular" placeholder="4532 0150 9900 1234" maxlength="19" inputmode="numeric" autocomplete="off" aria-invalid="false" aria-describedby="err-card" />
+                  <span class="field-error" id="err-card" role="alert"></span>
                 </div>
                 <div class="form-grid-2">
                   <div class="form-field">
                     <label for="co-exp" class="form-label">Expiry (MM/YY) *</label>
-                    <input type="text" id="co-exp" class="field-input tabular" placeholder="08/29" maxlength="5" inputmode="numeric" />
-                    <span class="field-error" id="err-exp"></span>
+                    <input type="text" id="co-exp" class="field-input tabular" placeholder="${expPlaceholder}" maxlength="5" inputmode="numeric" autocomplete="off" aria-invalid="false" aria-describedby="err-exp" />
+                    <span class="field-error" id="err-exp" role="alert"></span>
                   </div>
                   <div class="form-field">
                     <label for="co-cvv" class="form-label">CVV *</label>
-                    <input type="text" id="co-cvv" class="field-input tabular" placeholder="482" maxlength="4" inputmode="numeric" />
-                    <span class="field-error" id="err-cvv"></span>
+                    <input type="text" id="co-cvv" class="field-input tabular" placeholder="482" maxlength="4" inputmode="numeric" autocomplete="off" aria-invalid="false" aria-describedby="err-cvv" />
+                    <span class="field-error" id="err-cvv" role="alert"></span>
                   </div>
                 </div>
               </div>
 
-              <button type="submit" class="btn btn-accent btn-lg btn-block" style="margin-top:8px;">
-                Confirm Simulated Order · ${formatTetri(totalTetri)}
+              <button type="submit" class="btn btn-accent btn-lg btn-block" id="co-submit-btn" style="margin-top:8px;">
+                Confirm Simulated Order · ${formatTetri(totals.totalTetri)}
               </button>
             </form>
 
@@ -6342,31 +6906,72 @@
                   `;
                 }).join('')}
               </div>
-              <div class="summary-lines tabular">
-                <div class="summary-line"><span>Subtotal</span><span>${formatTetri(subtotalTetri)}</span></div>
-                ${discountTetri > 0 ? `<div class="summary-line discount"><span>Promo (${PROMO_CODE_VALID})</span><span>−${formatTetri(discountTetri)}</span></div>` : ''}
-                <div class="summary-line"><span>Delivery</span><span>${shippingTetri === 0 ? 'Free' : formatTetri(shippingTetri)}</span></div>
-                <div class="summary-line total"><span>Total Due</span><span>${formatTetri(totalTetri)}</span></div>
+              <div class="summary-lines tabular" id="co-summary-lines">
+                ${buildCheckoutSummaryLinesHTML(totals)}
               </div>
-              ${promoActive ? `<p style="font-size:12px;color:var(--success);margin-top:8px;">${PROMO_DISCOUNT_PCT}% promo code applied automatically.</p>` : `<p style="font-size:12px;color:var(--text-muted);margin-top:8px;">Tip: Close checkout and apply code <strong>${PROMO_CODE_VALID}</strong> in your cart for ${PROMO_DISCOUNT_PCT}% off.</p>`}
+              <p id="co-promo-hint" style="font-size:12px;color:${totals.promoActive ? 'var(--success)' : 'var(--text-muted)'};margin-top:8px;">${buildCheckoutPromoHintHTML(totals)}</p>
             </div>
           </div>
         `;
 
+        const citySelect = $('#co-city');
+        const deliveryPreview = $('#co-delivery-preview');
+        const updateDeliveryPreview = () => {
+          const est = getDeliveryEstimate(citySelect.value);
+          deliveryPreview.innerHTML = `Estimated delivery to ${esc(est.city)}: <strong>${esc(est.label)}</strong> (${STORE_TIMEZONE} time).`;
+        };
+        citySelect.addEventListener('change', updateDeliveryPreview);
+
+        const setErr = (inputId, errId, msg) => {
+          const inp = document.getElementById(inputId);
+          const err = document.getElementById(errId);
+          if (err) err.textContent = msg;
+          if (inp) {
+            inp.classList.toggle('invalid', Boolean(msg));
+            inp.setAttribute('aria-invalid', String(Boolean(msg)));
+          }
+          return !msg;
+        };
+
         // Payment toggle
+        const cardWrap = $('#card-fields-wrap');
         $$('[data-pay-method]').forEach((btn) => {
           btn.addEventListener('click', () => {
             state.paymentMethod = btn.dataset.payMethod;
+            const showCard = state.paymentMethod === 'card';
             $$('[data-pay-method]').forEach((b) => {
               const active = b === btn;
               b.classList.toggle('active', active);
               b.setAttribute('aria-checked', String(active));
             });
-            $('#card-fields-wrap').classList.toggle('visible', state.paymentMethod === 'card');
+            cardWrap.classList.toggle('visible', showCard);
+            cardWrap.setAttribute('aria-hidden', String(!showCard));
+            if (showCard) {
+              cardWrap.removeAttribute('inert');
+            } else {
+              cardWrap.setAttribute('inert', '');
+              setErr('co-card', 'err-card', '');
+              setErr('co-exp', 'err-exp', '');
+              setErr('co-cvv', 'err-cvv', '');
+            }
           });
         });
 
-        // Formatting masks
+        // Formatting masks & clear errors on edit
+        const clearOnInput = [
+          ['co-name', 'err-name'],
+          ['co-phone', 'err-phone'],
+          ['co-email', 'err-email'],
+          ['co-address', 'err-address'],
+          ['co-card', 'err-card'],
+          ['co-exp', 'err-exp'],
+          ['co-cvv', 'err-cvv']
+        ];
+        clearOnInput.forEach(([inputId, errId]) => {
+          const el = document.getElementById(inputId);
+          if (el) el.addEventListener('input', () => setErr(inputId, errId, ''));
+        });
+
         const cardInput = $('#co-card');
         cardInput.addEventListener('input', () => {
           const digits = cardInput.value.replace(/\D/g, '').slice(0, 16);
@@ -6382,47 +6987,49 @@
           cvvInput.value = cvvInput.value.replace(/\D/g, '').slice(0, 4);
         });
 
-        // Submit + Validation
+        // Submit + Validation (never stores card number/expiry/CVV in LocalStorage)
         $('#checkout-form').addEventListener('submit', (e) => {
           e.preventDefault();
-          const setErr = (inputId, errId, msg) => {
-            const inp = document.getElementById(inputId);
-            const err = document.getElementById(errId);
-            if (err) err.textContent = msg;
-            if (inp) inp.classList.toggle('invalid', Boolean(msg));
-            return !msg;
-          };
 
           const name = $('#co-name').value.trim();
           const phone = $('#co-phone').value.trim();
           const email = $('#co-email').value.trim();
-          const city = $('#co-city').value;
+          const city = citySelect.value;
           const address = $('#co-address').value.trim();
 
-          let valid = true;
-          valid = setErr('co-name', 'err-name', name.length >= 2 ? '' : 'Enter your full name.') && valid;
-          valid = setErr('co-phone', 'err-phone', phone.replace(/\D/g, '').length >= 7 ? '' : 'Enter a valid phone number.') && valid;
-          valid = setErr('co-email', 'err-email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? '' : 'Enter a valid email address.') && valid;
-          valid = setErr('co-address', 'err-address', address.length >= 5 ? '' : 'Enter your delivery street address.') && valid;
+          const firstInvalid = [];
+          const checkField = (inputId, errId, ok, msg) => {
+            setErr(inputId, errId, ok ? '' : msg);
+            if (!ok) firstInvalid.push(document.getElementById(inputId));
+            return ok;
+          };
+
+          checkField('co-name', 'err-name', name.length >= 2, 'Enter your full name.');
+          checkField('co-phone', 'err-phone', phone.replace(/\D/g, '').length >= 7, 'Enter a valid phone number.');
+          checkField('co-email', 'err-email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email), 'Enter a valid email address.');
+          checkField('co-address', 'err-address', address.length >= 5, 'Enter your delivery street address.');
 
           if (state.paymentMethod === 'card') {
             const cardDigits = cardInput.value.replace(/\D/g, '');
-            const expVal = expInput.value.trim();
-            const expMatch = /^(\d{2})\/(\d{2})$/.exec(expVal);
-            let expOk = false;
-            if (expMatch) {
-              const mm = Number(expMatch[1]);
-              const yy = Number(expMatch[2]);
-              expOk = mm >= 1 && mm <= 12 && yy >= 26;
-            }
+            const expCheck = validateCardExpiry(expInput.value);
             const cvvOk = /^\d{3,4}$/.test(cvvInput.value.trim());
-            valid = setErr('co-card', 'err-card', cardDigits.length >= 13 ? '' : 'Enter a valid 13–16 digit demo card number.') && valid;
-            valid = setErr('co-exp', 'err-exp', expOk ? '' : 'Use MM/YY (26 or later).') && valid;
-            valid = setErr('co-cvv', 'err-cvv', cvvOk ? '' : 'Enter 3–4 digits.') && valid;
+            checkField('co-card', 'err-card', cardDigits.length >= 13, 'Enter a valid 13–16 digit demo card number.');
+            checkField('co-exp', 'err-exp', expCheck.valid, expCheck.error);
+            checkField('co-cvv', 'err-cvv', cvvOk, 'Enter 3–4 digits.');
           }
 
-          if (!valid) {
+          if (firstInvalid.length > 0) {
+            const target = firstInvalid[0];
+            if (target && typeof target.focus === 'function') target.focus();
             showToast('Please review the highlighted checkout fields', 'error');
+            return;
+          }
+
+          if (isPromoExpired() && state.promo) {
+            state.promo = null;
+            persistPromo();
+            syncPromoExpirationUI();
+            showToast(`Promo code ${PROMO_CODE_VALID} expired — order total updated. Review and confirm again.`, 'warning');
             return;
           }
 
@@ -6433,8 +7040,8 @@
             return;
           }
 
-          const orderId = `NV-2026-${Math.floor(1000 + Math.random() * 9000)}`;
-          const eta = city === 'Tbilisi' || city === 'Rustavi' ? 'Today before 21:00' : '1–3 business days';
+          const orderId = generateOrderId();
+          const deliveryEst = getDeliveryEstimate(city);
 
           // Clear cart cleanly after simulated purchase
           state.cart = [];
@@ -6452,10 +7059,10 @@
               <h2 style="font-family:var(--font-display);font-size:26px;font-weight:800;letter-spacing:-0.02em;margin-bottom:8px;">Order Confirmed</h2>
               <p style="font-size:14px;color:var(--text-secondary);">Thank you, ${esc(name)}. Your simulated order receipt has been generated locally.</p>
               <div class="order-code-card tabular">
-                <div class="summary-line"><span>Order Number</span><strong style="color:var(--text);">${orderId}</strong></div>
+                <div class="summary-line"><span>Order Number</span><strong style="color:var(--text);">${esc(orderId)}</strong></div>
                 <div class="summary-line"><span>Items</span><span>${finalTotals.count}</span></div>
                 <div class="summary-line"><span>Destination</span><span>${esc(city)}, ${esc(address)}</span></div>
-                <div class="summary-line"><span>Estimated Delivery</span><span>${eta}</span></div>
+                <div class="summary-line"><span>Estimated Delivery</span><span>${esc(deliveryEst.label)}</span></div>
                 <div class="summary-line"><span>Subtotal</span><span>${formatTetri(finalTotals.subtotalTetri)}</span></div>
                 ${finalTotals.discountTetri > 0 ? `<div class="summary-line discount"><span>${PROMO_CODE_VALID} Savings</span><span>−${formatTetri(finalTotals.discountTetri)}</span></div>` : ''}
                 <div class="summary-line"><span>Delivery</span><span>${finalTotals.shippingTetri === 0 ? 'Free' : formatTetri(finalTotals.shippingTetri)}</span></div>
@@ -6468,6 +7075,8 @@
             </div>
           `;
           $('#btn-copy-order').addEventListener('click', () => copyText(orderId, `Copied ${orderId}`));
+          const copyBtn = $('#btn-copy-order');
+          if (copyBtn) setTimeout(() => copyBtn.focus({ preventScroll: true }), 40);
           showToast(`Order ${orderId} confirmed`, 'success');
         });
 
@@ -6477,8 +7086,37 @@
       /* ===================================================================
          INFO MODAL
       =================================================================== */
+      function getDynamicInfoPage(key) {
+        if (key === 'shipping') {
+          const tbilisi = getDeliveryEstimate('Tbilisi');
+          const batumi = getDeliveryEstimate('Batumi');
+          const zugdidi = getDeliveryEstimate('Zugdidi');
+          return {
+            title: 'Delivery & Tracking',
+            paragraphs: [
+              `Orders confirmed Monday–Saturday before 16:00 (${STORE_TIMEZONE}) qualify for same-day dispatch in Tbilisi and Rustavi (no courier dispatch on Sundays).`,
+              `Current estimated delivery times: Tbilisi & Rustavi — ${tbilisi.label}; Batumi & Kutaisi — ${batumi.label}; Zugdidi & other cities — ${zugdidi.label}.`,
+              'Orders totaling 1,500 ₾ or more after discounts qualify for complimentary delivery nationwide. Smaller orders carry a flat 15 ₾ fee regardless of box count.'
+            ]
+          };
+        }
+        if (key === 'terms') {
+          const promoLine = isPromoExpired()
+            ? `All prices are displayed in Georgian Lari (₾). Promotional code ${PROMO_CODE_VALID} expired on ${formatPromoExpiryLabel()} and can no longer be applied.`
+            : `All prices are displayed in Georgian Lari (₾). Promotional code ${PROMO_CODE_VALID} applies ${PROMO_DISCOUNT_PCT}% off eligible subtotals before delivery charges through ${formatPromoExpiryLabel()}.`;
+          return {
+            title: 'Terms of Sale',
+            paragraphs: [
+              promoLine,
+              'Note that this web application is a self-contained local storefront demonstration: submitting checkout simulates an order receipt without creating a financial charge.'
+            ]
+          };
+        }
+        return INFO_PAGES[key] || null;
+      }
+
       function openInfoModal(key) {
-        const data = INFO_PAGES[key];
+        const data = getDynamicInfoPage(key);
         if (!data) return;
         $('#info-modal-body').innerHTML = `
           <div class="info-content">
@@ -6699,35 +7337,132 @@
       heroSection.addEventListener('focusout', () => heroSection.classList.remove('paused'));
 
       /* ===================================================================
-         SPECIAL OFFER COUNTDOWN
+         SPECIAL OFFER COUNTDOWN (Finite configurable expiration)
       =================================================================== */
+      let countdownTimer = null;
+      let lastPromoExpiredState = null;
+
+      function syncPromoExpirationUI(nowMs = Date.now()) {
+        const expired = isPromoExpired(nowMs);
+        const expiryStr = formatPromoExpiryLabel();
+
+        const banner = $('#offer-banner');
+        if (banner) banner.classList.toggle('expired', expired);
+
+        const eyebrow = $('#offer-eyebrow');
+        if (eyebrow) eyebrow.textContent = expired ? 'Seasonal Event Ended' : 'Limited Seasonal Event';
+
+        const title = $('#offer-title');
+        if (title) title.textContent = expired ? `The ${PROMO_CODE_VALID} Promotion Has Ended` : `Save ${PROMO_DISCOUNT_PCT}% Sitewide With Code ${PROMO_CODE_VALID}`;
+
+        const desc = $('#offer-desc');
+        if (desc) {
+          desc.textContent = expired
+            ? 'This seasonal promotion has concluded and discounts are no longer active. Subscribe to NOVA Dispatch below for upcoming launch events.'
+            : 'Upgrade your studio, desk, or pocket flagship before the event timer expires. Stackable with official warranty and express courier delivery across Georgia.';
+        }
+
+        const expiredNote = $('#offer-expired-note');
+        if (expiredNote) {
+          expiredNote.hidden = !expired;
+          expiredNote.textContent = expired ? `Offer expired on ${expiryStr}. Code ${PROMO_CODE_VALID} can no longer be applied.` : '';
+        }
+
+        const copyBtn = $('#btn-copy-promo');
+        const copyLbl = $('#btn-copy-promo-label');
+        if (copyBtn) {
+          copyBtn.disabled = expired;
+          copyBtn.setAttribute('aria-disabled', String(expired));
+        }
+        if (copyLbl) copyLbl.textContent = expired ? `${PROMO_CODE_VALID} (Expired)` : PROMO_CODE_VALID;
+
+        const applyBtn = $('#btn-apply-offer');
+        if (applyBtn) {
+          applyBtn.disabled = expired;
+          applyBtn.setAttribute('aria-disabled', String(expired));
+          applyBtn.textContent = expired ? 'Offer Expired' : 'Apply in Cart';
+        }
+
+        const topbarCode = $('#topbar-copy-code');
+        const topbarPrefix = $('#topbar-promo-prefix');
+        const topbarSuffix = $('#topbar-promo-suffix');
+        if (topbarCode) {
+          topbarCode.disabled = expired;
+          topbarCode.setAttribute('aria-disabled', String(expired));
+          topbarCode.textContent = expired ? `${PROMO_CODE_VALID} Ended` : PROMO_CODE_VALID;
+          topbarCode.setAttribute('aria-label', expired ? `Promo code ${PROMO_CODE_VALID} has expired` : `Copy promo code ${PROMO_CODE_VALID}`);
+        }
+        if (topbarPrefix) {
+          topbarPrefix.textContent = expired
+            ? 'Complimentary delivery across Georgia on orders over 1,500 ₾ —'
+            : 'Complimentary delivery across Georgia on orders over 1,500 ₾ — Use code';
+        }
+        if (topbarSuffix) {
+          topbarSuffix.textContent = expired ? '' : `for ${PROMO_DISCOUNT_PCT}% off`;
+        }
+
+        const mobBadge = $('#mob-offers-badge');
+        if (mobBadge) mobBadge.textContent = expired ? 'Ended' : PROMO_CODE_VALID;
+
+        const detailPromoNote = $('#detail-promo-note');
+        if (detailPromoNote) detailPromoNote.textContent = getDetailPromoNoteText();
+
+        let removedPromo = false;
+        if (expired && state.promo) {
+          state.promo = null;
+          persistPromo();
+          removedPromo = true;
+        }
+
+        const transitioned = lastPromoExpiredState !== null && lastPromoExpiredState !== expired;
+        lastPromoExpiredState = expired;
+
+        if (transitioned || removedPromo) {
+          renderCartDrawer();
+          syncCheckoutTotalsIfOpen();
+          renderFAQs();
+          if (removedPromo && transitioned) {
+            showToast(`Promo code ${PROMO_CODE_VALID} has expired and was removed from your cart`, 'warning');
+          }
+        }
+      }
+
       function initCountdown() {
-        const now = Date.now();
-        let target = Number(storage.get('nova_countdown_end', 0));
-        if (!target || target <= now + 60000) {
-          // 2 days, 14 hours, 38 minutes ahead
-          target = now + ((2 * 86400 + 14 * 3600 + 38 * 60) * 1000);
-          storage.set('nova_countdown_end', target);
+        if (countdownTimer) {
+          clearInterval(countdownTimer);
+          countdownTimer = null;
         }
         const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
-        const tick = () => {
-          let diff = Math.max(0, Math.floor((target - Date.now()) / 1000));
-          if (diff === 0) {
-            target = Date.now() + 2 * 86400 * 1000;
-            storage.set('nova_countdown_end', target);
-            diff = 2 * 86400;
-          }
-          const d = Math.floor(diff / 86400);
-          const h = Math.floor((diff % 86400) / 3600);
-          const m = Math.floor((diff % 3600) / 60);
-          const s = diff % 60;
+        const setDigits = (diffSec) => {
+          const safeDiff = Math.max(0, diffSec);
+          const d = Math.floor(safeDiff / 86400);
+          const h = Math.floor((safeDiff % 86400) / 3600);
+          const m = Math.floor((safeDiff % 3600) / 60);
+          const s = safeDiff % 60;
           $('#cd-days').textContent = pad(d);
           $('#cd-hours').textContent = pad(h);
           $('#cd-mins').textContent = pad(m);
           $('#cd-secs').textContent = pad(s);
         };
-        tick();
-        setInterval(tick, 1000);
+        const tick = () => {
+          const nowMs = Date.now();
+          if (isPromoExpired(nowMs)) {
+            setDigits(0);
+            if (countdownTimer) {
+              clearInterval(countdownTimer);
+              countdownTimer = null;
+            }
+            syncPromoExpirationUI(nowMs);
+            return false;
+          }
+          const diff = Math.floor((PROMO_EXPIRES_AT - nowMs) / 1000);
+          setDigits(diff);
+          return true;
+        };
+        syncPromoExpirationUI(Date.now());
+        if (tick()) {
+          countdownTimer = setInterval(tick, 1000);
+        }
       }
 
       /* ===================================================================
@@ -6793,10 +7528,19 @@
         const open = typeof forceState === 'boolean' ? forceState : !bar.classList.contains('open');
         bar.classList.toggle('open', open);
         bar.setAttribute('aria-hidden', String(!open));
+        if (open && !getActiveOverlayId()) {
+          bar.removeAttribute('inert');
+        } else {
+          bar.setAttribute('inert', '');
+        }
         $('#btn-mobile-search').setAttribute('aria-expanded', String(open));
         if (open) {
           renderMobileSearchResults(state.search);
-          setTimeout(() => $('#mobile-search-input').focus(), 40);
+          setTimeout(() => {
+            if (bar.classList.contains('open') && !bar.hasAttribute('inert')) {
+              $('#mobile-search-input').focus();
+            }
+          }, 40);
         }
       };
       $('#btn-mobile-search').addEventListener('click', () => toggleMobileSearch());
@@ -6931,14 +7675,33 @@
       });
 
       // Promo copy & apply buttons
-      $('#topbar-copy-code').addEventListener('click', () => copyText(PROMO_CODE_VALID, 'Copied promo code NOVA20'));
-      $('#btn-copy-promo').addEventListener('click', () => copyText(PROMO_CODE_VALID, 'Copied NOVA20 — 20% off at checkout'));
+      $('#topbar-copy-code').addEventListener('click', () => {
+        if (isPromoExpired()) {
+          syncPromoExpirationUI();
+          showToast(`Promo code ${PROMO_CODE_VALID} has expired`, 'warning');
+          return;
+        }
+        copyText(PROMO_CODE_VALID, `Copied promo code ${PROMO_CODE_VALID}`);
+      });
+      $('#btn-copy-promo').addEventListener('click', () => {
+        if (isPromoExpired()) {
+          syncPromoExpirationUI();
+          showToast(`Promo code ${PROMO_CODE_VALID} has expired`, 'warning');
+          return;
+        }
+        copyText(PROMO_CODE_VALID, `Copied ${PROMO_CODE_VALID} — ${PROMO_DISCOUNT_PCT}% off at checkout`);
+      });
       $('#btn-apply-offer').addEventListener('click', () => {
+        if (isPromoExpired()) {
+          syncPromoExpirationUI();
+          showToast(`Promo code ${PROMO_CODE_VALID} has expired`, 'warning');
+          return;
+        }
         state.promo = PROMO_CODE_VALID;
         persistPromo();
         renderCartDrawer();
         openOverlay('cart-drawer');
-        showToast('NOVA20 applied to your cart (20% off)', 'success');
+        showToast(`${PROMO_CODE_VALID} applied to your cart (${PROMO_DISCOUNT_PCT}% off)`, 'success');
       });
 
       // Newsletter validation + persistence
@@ -7015,7 +7778,7 @@
           return;
         }
         if (target.dataset.toggleWish) {
-          toggleWishlist(target.dataset.toggleWish);
+          toggleWishlist(target.dataset.toggleWish, target.dataset.wishVariant || null);
           return;
         }
         if (target.dataset.searchPick) {
@@ -7025,12 +7788,11 @@
           return;
         }
         if (target.dataset.quickView) {
-          openProductModal(target.dataset.quickView);
+          openProductModal(target.dataset.quickView, target.dataset.quickVariant || null);
           return;
         }
         if (target.dataset.wishToCart) {
-          addToCart(target.dataset.wishToCart, 1);
-          openOverlay('cart-drawer');
+          moveWishlistItemToCart(target.dataset.wishToCart, target.dataset.wishVariant || null);
           return;
         }
         if (target.dataset.cartInc !== undefined) {
@@ -7126,16 +7888,18 @@
           return;
         }
         if (e.key === 'Tab') {
-          const activeId = OVERLAY_IDS.find((id) => {
-            const el = document.getElementById(id);
-            return el && el.classList.contains('open');
-          });
+          const activeId = getActiveOverlayId();
           if (!activeId) return;
           const dialog = document.getElementById(activeId);
           const focusables = $$(
             'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
             dialog
-          ).filter((el) => el.offsetParent !== null);
+          ).filter((el) => {
+            if (el.closest('[inert]') || el.hasAttribute('inert')) return false;
+            if (el.getClientRects().length === 0) return false;
+            const style = window.getComputedStyle(el);
+            return style.display !== 'none' && style.visibility !== 'hidden';
+          });
           if (!focusables.length) return;
           const first = focusables[0];
           const last = focusables[focusables.length - 1];
