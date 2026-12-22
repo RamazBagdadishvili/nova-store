@@ -5,10 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>NOVA — Flagship Technology Store</title>
   <meta name="description" content="NOVA curates flagship smartphones, laptops, studio audio, smartwatches, gaming hardware, and precision accessories. Fast delivery across Georgia with official warranty." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="NOVA — Flagship Technology Store" />
+  <meta property="og:description" content="NOVA curates flagship smartphones, laptops, studio audio, smartwatches, gaming hardware, and precision accessories. Fast delivery across Georgia with official warranty." />
+  <meta property="og:url" content="https://ramazbagdadishvili.github.io/nova-store/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NOVA — Flagship Technology Store" />
+  <meta name="twitter:description" content="Curated flagship hardware in Georgia with same-day Tbilisi &amp; Rustavi courier delivery and 2-year official warranty." />
   <meta name="theme-color" content="#050507" id="meta-theme-color" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050507'/%3E%3Cpath d='M9 23V9l14 14V9' stroke='%23f5f6fa' stroke-width='2.4' fill='none' stroke-linecap='square'/%3E%3Ccircle cx='23' cy='9' r='2.6' fill='%233b82f6'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     (function () {
@@ -177,6 +185,32 @@
       clip: rect(0, 0, 0, 0);
       white-space: nowrap;
       border: 0;
+    }
+
+    .skip-link:focus,
+    .skip-link:focus-visible {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 260;
+      width: auto;
+      height: auto;
+      padding: 10px 16px;
+      margin: 0;
+      overflow: visible;
+      clip: auto;
+      white-space: nowrap;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+    }
+
+    main:focus {
+      outline: none;
     }
 
     .container {
@@ -1542,6 +1576,10 @@
       color: #050507;
     }
 
+    [data-theme="light"] .btn-add-cart.added {
+      color: #ffffff;
+    }
+
     .btn-quick-text {
       height: 38px;
       padding: 0 11px;
@@ -2429,11 +2467,13 @@
     .faq-panel {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.3s var(--ease);
+      visibility: hidden;
+      transition: grid-template-rows 0.3s var(--ease), visibility 0.3s ease;
     }
 
     .faq-item.open .faq-panel {
       grid-template-rows: 1fr;
+      visibility: visible;
     }
 
     .faq-panel-inner {
@@ -3800,7 +3840,7 @@
   </style>
 </head>
 <body>
-  <a href="#main-content" class="sr-only">Skip to main content</a>
+  <a href="#main-content" class="sr-only skip-link">Skip to main content</a>
 
   <!-- Announcement Topbar -->
   <div class="topbar" id="topbar">
@@ -3851,12 +3891,12 @@
         <div class="search-box">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <label for="header-search" class="sr-only">Search products</label>
-          <input type="search" id="header-search" class="search-input" placeholder="Search devices, brands..." autocomplete="off" aria-autocomplete="list" aria-controls="search-dropdown" aria-expanded="false" />
+          <input type="search" id="header-search" class="search-input" role="combobox" placeholder="Search devices, brands..." autocomplete="off" aria-autocomplete="list" aria-controls="search-listbox" aria-expanded="false" />
           <button type="button" class="search-clear" id="header-search-clear" aria-label="Clear search">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
         </div>
-        <div class="search-dropdown" id="search-dropdown" role="listbox" aria-label="Live search results"></div>
+        <div class="search-dropdown" id="search-dropdown"><div id="search-listbox" role="listbox" aria-label="Live search results"></div></div>
       </div>
 
       <div class="header-actions">
@@ -3892,14 +3932,14 @@
     <div class="mobile-search-results" id="mobile-search-results"></div>
   </div>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <!-- Hero Showcase Slider -->
     <section class="hero" id="top" aria-roledescription="carousel" aria-label="Featured flagship hardware">
       <div class="hero-viewport" id="hero-viewport">
         <!-- Slide 1 -->
         <article class="hero-slide active" data-index="0" data-accent="blue" aria-hidden="false">
           <div class="hero-media">
-            <img src="https://images.pexels.com/photos/21008951/pexels-photo-21008951.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="iPhone 16 Pro Max in dark studio lighting" data-fallback-cat="smartphones" fetchpriority="high" />
+            <img src="https://images.pexels.com/photos/21008951/pexels-photo-21008951.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="iPhone 16 Pro Max in dark studio lighting" data-fallback-cat="smartphones" fetchpriority="high" decoding="async" />
             <div class="hero-scrim"></div>
           </div>
           <div class="hero-content">
@@ -3922,7 +3962,7 @@
         <!-- Slide 2 -->
         <article class="hero-slide" data-index="1" data-accent="purple" aria-hidden="true" inert>
           <div class="hero-media">
-            <img src="https://images.pexels.com/photos/15840650/pexels-photo-15840650.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Sony WH-1000XM5 black wireless headphones in dark studio" data-fallback-cat="headphones" />
+            <img src="https://images.pexels.com/photos/15840650/pexels-photo-15840650.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Sony WH-1000XM5 black wireless headphones in dark studio" data-fallback-cat="headphones" loading="lazy" decoding="async" />
             <div class="hero-scrim"></div>
           </div>
           <div class="hero-content">
@@ -3945,7 +3985,7 @@
         <!-- Slide 3 -->
         <article class="hero-slide" data-index="2" data-accent="blue" aria-hidden="true" inert>
           <div class="hero-media">
-            <img src="https://images.pexels.com/photos/13073600/pexels-photo-13073600.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="ASUS ROG Zephyrus G16 OLED laptop on dark backdrop" data-fallback-cat="laptops" />
+            <img src="https://images.pexels.com/photos/13073600/pexels-photo-13073600.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="ASUS ROG Zephyrus G16 OLED laptop on dark backdrop" data-fallback-cat="laptops" loading="lazy" decoding="async" />
             <div class="hero-scrim"></div>
           </div>
           <div class="hero-content">
@@ -3969,9 +4009,9 @@
       <div class="hero-controls">
         <div class="container hero-controls-inner">
           <div class="hero-dots" role="tablist" aria-label="Hero slides">
-            <button type="button" class="hero-dot active" data-slide="0" role="tab" aria-selected="true" aria-label="Slide 1: iPhone 16 Pro Max"><span class="hero-dot-fill"></span></button>
-            <button type="button" class="hero-dot" data-slide="1" role="tab" aria-selected="false" aria-label="Slide 2: Sony WH-1000XM5"><span class="hero-dot-fill"></span></button>
-            <button type="button" class="hero-dot" data-slide="2" role="tab" aria-selected="false" aria-label="Slide 3: ROG Zephyrus G16"><span class="hero-dot-fill"></span></button>
+            <button type="button" class="hero-dot active" data-slide="0" role="tab" aria-selected="true" tabindex="0" aria-label="Slide 1: iPhone 16 Pro Max"><span class="hero-dot-fill"></span></button>
+            <button type="button" class="hero-dot" data-slide="1" role="tab" aria-selected="false" tabindex="-1" aria-label="Slide 2: Sony WH-1000XM5"><span class="hero-dot-fill"></span></button>
+            <button type="button" class="hero-dot" data-slide="2" role="tab" aria-selected="false" tabindex="-1" aria-label="Slide 3: ROG Zephyrus G16"><span class="hero-dot-fill"></span></button>
             <span class="hero-counter tabular" id="hero-counter">01 / 03</span>
           </div>
           <div class="hero-arrows">
@@ -4342,7 +4382,7 @@
 
   <!-- Mobile Fixed Bottom Navigation Bar -->
   <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
-    <button type="button" class="mob-nav-btn active" data-mob-nav="home">
+    <button type="button" class="mob-nav-btn active" data-mob-nav="home" aria-current="true">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       <span>Home</span>
     </button>
@@ -4427,6 +4467,15 @@
     </div>
     <div class="drawer-body">
       <div class="filter-group" style="padding-top:0;">
+        <label for="mob-sort-select" class="filter-label">Sort By</label>
+        <select id="mob-sort-select" class="sort-select" style="width:100%;">
+          <option value="popular">Sort: Popularity</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Highest Rated</option>
+        </select>
+      </div>
+      <div class="filter-group">
         <span class="filter-label">Price Range (₾)</span>
         <div class="price-readout tabular">
           <span id="mob-price-min-display">0 ₾</span>
@@ -5208,7 +5257,7 @@
       const FAQS = [
         {
           q: 'How fast is delivery in Tbilisi and across Georgia?',
-          a: 'Orders placed before 16:00 Monday through Saturday qualify for same-day courier delivery inside Tbilisi. Regional shipping to Batumi, Kutaisi, Rustavi, Zugdidi, and other cities arrives in 1–3 business days. Delivery is complimentary on orders over 1,500 ₾, or a flat 15 ₾ below that threshold.'
+          a: 'Orders placed Monday–Saturday before 16:00 (Asia/Tbilisi) qualify for same-day courier delivery in Tbilisi and Rustavi (Sundays excluded). Regional shipping to Batumi, Kutaisi, Zugdidi, and other cities arrives in 1–3 delivery days. Delivery is complimentary on orders of 1,500 ₾ or more after discounts, or a flat 15 ₾ below that threshold.'
         },
         {
           q: 'How do I apply the NOVA20 discount code?',
@@ -5236,9 +5285,9 @@
         shipping: {
           title: 'Delivery & Tracking',
           paragraphs: [
-            'Orders confirmed before 16:00 in Tbilisi are dispatched the same day via dedicated NOVA couriers in tamper-evident packaging.',
-            'Orders totaling 1,500 ₾ or more qualify for complimentary delivery nationwide. Smaller orders carry a flat 15 ₾ fee regardless of box count.',
-            'Regional deliveries to Batumi, Kutaisi, Rustavi, Gori, and Zugdidi arrive within 1–3 business days with SMS status updates.'
+            'Orders confirmed Monday–Saturday before 16:00 (Asia/Tbilisi) qualify for same-day courier dispatch in Tbilisi and Rustavi (no courier dispatch on Sundays).',
+            'Orders totaling 1,500 ₾ or more after discounts qualify for complimentary delivery nationwide. Smaller orders carry a flat 15 ₾ fee regardless of box count.',
+            'Regional deliveries to Batumi, Kutaisi, Zugdidi, and other cities arrive within 1–3 delivery days with SMS status updates.'
           ]
         },
         warranty: {
@@ -5388,7 +5437,8 @@
         detailQty: 1,
         paymentMethod: 'card',
         lastFocusedEl: null,
-        searchFocusIdx: -1
+        searchFocusIdx: -1,
+        checkoutDraft: { name: '', phone: '', email: '', address: '' }
       };
 
       // Validate loaded cart strictly against products, variants, and MAX_ITEM_QTY
@@ -5951,11 +6001,11 @@
         $('#category-tiles').innerHTML = tilesHTML;
 
         const tabsHTML = [
-          `<button type="button" class="cat-tab ${state.category === 'all' ? 'active' : ''}" role="tab" aria-selected="${state.category === 'all'}" data-select-cat="all">All <span class="cat-tab-num tabular">${PRODUCTS.length}</span></button>`,
+          `<button type="button" class="cat-tab ${state.category === 'all' ? 'active' : ''}" role="tab" aria-selected="${state.category === 'all'}" tabindex="${state.category === 'all' ? '0' : '-1'}" data-select-cat="all">All <span class="cat-tab-num tabular">${PRODUCTS.length}</span></button>`,
           ...CATEGORIES.map((c) => {
             const count = PRODUCTS.filter((p) => p.category === c.id).length;
             const active = state.category === c.id;
-            return `<button type="button" class="cat-tab ${active ? 'active' : ''}" role="tab" aria-selected="${active}" data-select-cat="${esc(c.id)}">${esc(c.name)} <span class="cat-tab-num tabular">${count}</span></button>`;
+            return `<button type="button" class="cat-tab ${active ? 'active' : ''}" role="tab" aria-selected="${active}" tabindex="${active ? '0' : '-1'}" data-select-cat="${esc(c.id)}">${esc(c.name)} <span class="cat-tab-num tabular">${count}</span></button>`;
           })
         ].join('');
         $('#catalog-tabs').innerHTML = tabsHTML;
@@ -6041,6 +6091,14 @@
           fill.style.width = `${Math.max(0, pctMax - pctMin)}%`;
           rMin.value = state.priceMin;
           rMax.value = state.priceMax;
+          rMin.setAttribute('aria-valuemin', '0');
+          rMin.setAttribute('aria-valuemax', String(state.priceMax));
+          rMin.setAttribute('aria-valuenow', String(state.priceMin));
+          rMin.setAttribute('aria-valuetext', formatGEL(state.priceMin));
+          rMax.setAttribute('aria-valuemin', String(state.priceMin));
+          rMax.setAttribute('aria-valuemax', '9000');
+          rMax.setAttribute('aria-valuenow', String(state.priceMax));
+          rMax.setAttribute('aria-valuetext', formatGEL(state.priceMax));
           rMin.style.zIndex = state.priceMin > 7500 ? '3' : '1';
           rMax.style.zIndex = '2';
         };
@@ -6114,6 +6172,13 @@
         });
       }
 
+      function syncSortSelects() {
+        const d = $('#sort-select');
+        const m = $('#mob-sort-select');
+        if (d) d.value = state.sort;
+        if (m) m.value = state.sort;
+      }
+
       function resetFilters() {
         state.category = 'all';
         state.brands.clear();
@@ -6123,7 +6188,7 @@
         state.sort = 'popular';
         $('#header-search').value = '';
         $('#mobile-search-input').value = '';
-        $('#sort-select').value = 'popular';
+        syncSortSelects();
         renderCategoryControls();
         renderBrandLists();
         syncPriceUI();
@@ -6209,7 +6274,7 @@
               <span>${esc(item.q)}</span>
               <span class="faq-icon" aria-hidden="true">${ICONS.plus}</span>
             </button>
-            <div class="faq-panel" id="faq-panel-${idx}" role="region" aria-labelledby="${id}">
+            <div class="faq-panel" id="faq-panel-${idx}" role="region" aria-labelledby="${id}" aria-hidden="${!open}"${open ? '' : ' inert'}>
               <div class="faq-panel-inner">
                 <p class="faq-answer">${esc(item.a)}</p>
               </div>
@@ -6223,6 +6288,12 @@
             const item = btn.closest('.faq-item');
             const isOpen = item.classList.toggle('open');
             btn.setAttribute('aria-expanded', String(isOpen));
+            const panel = item.querySelector('.faq-panel');
+            if (panel) {
+              panel.setAttribute('aria-hidden', String(!isOpen));
+              if (isOpen) panel.removeAttribute('inert');
+              else panel.setAttribute('inert', '');
+            }
           });
         });
       }
@@ -6352,8 +6423,7 @@
 
         const nextQty = item.qty + deltaInt;
         const focusAttr = deltaInt > 0 ? `data-cart-inc="${index}"` : `data-cart-dec="${index}"`;
-        const cartDrawer = $('#cart-drawer');
-        const wasInCart = cartDrawer ? cartDrawer.contains(document.activeElement) : false;
+        const isCartOpen = getActiveOverlayId() === 'cart-drawer';
 
         if (nextQty <= 0) {
           state.cart.splice(index, 1);
@@ -6369,7 +6439,7 @@
         updateBadges();
         renderCartDrawer();
 
-        if (nextQty > 0) {
+        if (nextQty > 0 && isCartOpen) {
           const restore = $(`button[${focusAttr}]`, $('#cart-drawer-body'));
           if (restore && !restore.disabled) {
             restore.focus({ preventScroll: true });
@@ -6377,7 +6447,7 @@
             const alt = $(`button[data-cart-dec="${index}"]`, $('#cart-drawer-body'));
             if (alt) alt.focus({ preventScroll: true });
           }
-        } else if (wasInCart) {
+        } else if (nextQty <= 0 && isCartOpen) {
           restoreCartDrawerFocus(index, 'data-cart-dec');
         }
       }
@@ -6386,13 +6456,12 @@
         const item = state.cart[index];
         if (!item) return;
         const p = productById(item.id);
-        const cartDrawer = $('#cart-drawer');
-        const wasInCart = cartDrawer ? cartDrawer.contains(document.activeElement) : false;
+        const isCartOpen = getActiveOverlayId() === 'cart-drawer';
         state.cart.splice(index, 1);
         persistCart();
         updateBadges();
         renderCartDrawer();
-        if (wasInCart) restoreCartDrawerFocus(index, 'data-cart-remove');
+        if (isCartOpen) restoreCartDrawerFocus(index, 'data-cart-remove');
         if (p) showToast(`Removed ${p.name}`, 'info');
       }
 
@@ -6403,8 +6472,7 @@
           ? variant
           : p.variants[0];
         const idx = findWishlistIndex(productId, chosenVariant);
-        const wishDrawer = $('#wishlist-drawer');
-        const wasInWishlist = wishDrawer ? wishDrawer.contains(document.activeElement) : false;
+        const isWishlistOpen = getActiveOverlayId() === 'wishlist-drawer';
         const removedIdx = idx;
         if (idx >= 0) {
           state.wishlist.splice(idx, 1);
@@ -6417,7 +6485,7 @@
         updateBadges();
         refreshWishButtonsOnPage();
         renderWishlistDrawer();
-        if (removedIdx >= 0 && wasInWishlist) {
+        if (removedIdx >= 0 && isWishlistOpen) {
           restoreWishlistDrawerFocus(removedIdx);
         }
         if (state.detailProductId === productId && state.detailVariant === chosenVariant) {
@@ -6509,7 +6577,7 @@
             const atMax = item.qty >= MAX_ITEM_QTY;
             return `
               <div class="cart-item">
-                <img class="cart-item-img" src="${esc(p.images[0])}" alt="${esc(p.name)}" data-fallback-cat="${esc(p.category)}" data-fallback-label="${esc(p.name)}" />
+                <img class="cart-item-img" src="${esc(p.images[0])}" alt="${esc(p.name)}" loading="lazy" decoding="async" data-fallback-cat="${esc(p.category)}" data-fallback-label="${esc(p.name)}" />
                 <div style="min-width:0;">
                   <div class="cart-item-top">
                     <div style="min-width:0;">
@@ -6548,7 +6616,7 @@
             : `
               <form class="cart-promo-form" id="cart-promo-form" novalidate>
                 <label for="cart-promo-input" class="sr-only">Discount code</label>
-                <input type="text" id="cart-promo-input" class="field-input" placeholder="Promo code (${PROMO_CODE_VALID})" autocomplete="off" />
+                <input type="text" id="cart-promo-input" class="field-input" placeholder="Promo code (${PROMO_CODE_VALID})" aria-invalid="false" aria-describedby="cart-promo-error" autocomplete="off" />
                 <button type="submit" class="btn btn-outline btn-sm" style="height:38px;">Apply</button>
               </form>
               <span class="field-error" id="cart-promo-error" role="alert" style="margin-top:-6px;margin-bottom:8px;"></span>
@@ -6565,6 +6633,15 @@
           <button type="button" class="btn btn-accent btn-lg btn-block" id="btn-proceed-checkout">Proceed to Checkout</button>
         `;
 
+        const promoInput = $('#cart-promo-input');
+        if (promoInput) {
+          promoInput.addEventListener('input', () => {
+            promoInput.classList.remove('invalid');
+            promoInput.setAttribute('aria-invalid', 'false');
+            const errEl = $('#cart-promo-error');
+            if (errEl) errEl.textContent = '';
+          });
+        }
         const promoForm = $('#cart-promo-form');
         if (promoForm) {
           promoForm.addEventListener('submit', (e) => {
@@ -6574,7 +6651,8 @@
               showToast(`Promo code ${PROMO_CODE_VALID} has expired`, 'warning');
               return;
             }
-            const code = $('#cart-promo-input').value.trim().toUpperCase();
+            const inp = $('#cart-promo-input');
+            const code = inp.value.trim().toUpperCase();
             if (code === PROMO_CODE_VALID) {
               state.promo = PROMO_CODE_VALID;
               persistPromo();
@@ -6586,7 +6664,9 @@
               showToast(`Promo code ${PROMO_CODE_VALID} applied — ${PROMO_DISCOUNT_PCT}% off!`, 'success');
             } else {
               $('#cart-promo-error').textContent = code ? `Code "${code}" is invalid. Try ${PROMO_CODE_VALID}.` : 'Please enter a discount code.';
-              $('#cart-promo-input').classList.add('invalid');
+              inp.classList.add('invalid');
+              inp.setAttribute('aria-invalid', 'true');
+              if (typeof inp.focus === 'function') inp.focus({ preventScroll: true });
             }
           });
         }
@@ -6629,7 +6709,7 @@
           if (!p) return '';
           return `
             <div class="cart-item">
-              <img class="cart-item-img" src="${esc(p.images[0])}" alt="${esc(p.name)}" data-fallback-cat="${esc(p.category)}" data-fallback-label="${esc(p.name)}" />
+              <img class="cart-item-img" src="${esc(p.images[0])}" alt="${esc(p.name)}" loading="lazy" decoding="async" data-fallback-cat="${esc(p.category)}" data-fallback-label="${esc(p.name)}" />
               <div style="min-width:0;">
                 <div class="cart-item-top">
                   <div style="min-width:0;">
@@ -6655,14 +6735,13 @@
         `;
 
         $('#btn-clear-wishlist').addEventListener('click', () => {
-          const wishDrawer = $('#wishlist-drawer');
-          const wasInWishlist = wishDrawer ? wishDrawer.contains(document.activeElement) : false;
+          const isWishlistOpen = getActiveOverlayId() === 'wishlist-drawer';
           state.wishlist = [];
           persistWishlist();
           updateBadges();
           refreshWishButtonsOnPage();
           renderWishlistDrawer();
-          if (wasInWishlist) restoreWishlistDrawerFocus(0);
+          if (isWishlistOpen) restoreWishlistDrawerFocus(0);
           showToast('Wishlist cleared', 'info');
         });
         $('#btn-wish-add-all').addEventListener('click', () => {
@@ -6717,8 +6796,36 @@
         }
       }
 
+      function syncMobileBottomNav(preferredAction = null) {
+        const activeOverlay = getActiveOverlayId();
+        const mobSearchBar = $('#mobile-search-bar');
+        const mobSearchOpen = Boolean(mobSearchBar && mobSearchBar.classList.contains('open'));
+        let activeKey = preferredAction;
+        if (!activeKey) {
+          if (activeOverlay === 'cart-drawer') activeKey = 'cart';
+          else if (activeOverlay === 'wishlist-drawer') activeKey = 'wishlist';
+          else if (mobSearchOpen) activeKey = 'search';
+          else {
+            const catalogEl = $('#catalog');
+            if (catalogEl && typeof catalogEl.getBoundingClientRect === 'function') {
+              const rect = catalogEl.getBoundingClientRect();
+              activeKey = (rect.top <= 160 && rect.bottom > 160) ? 'catalog' : 'home';
+            } else {
+              activeKey = 'home';
+            }
+          }
+        }
+        $$('.mob-nav-btn').forEach((b) => {
+          const isAct = b.dataset.mobNav === activeKey;
+          b.classList.toggle('active', isAct);
+          if (isAct) b.setAttribute('aria-current', 'true');
+          else b.removeAttribute('aria-current');
+        });
+      }
+
       function closeAllOverlays() {
         stopCheckoutDeliverySync();
+        activeDetailQtySync = null;
         OVERLAY_IDS.forEach((id) => {
           const el = document.getElementById(id);
           if (el) {
@@ -6731,6 +6838,7 @@
         $('#btn-open-menu').setAttribute('aria-expanded', 'false');
         document.body.style.overflow = '';
         setBackgroundInert(false);
+        syncMobileBottomNav();
 
         const prev = state.lastFocusedEl;
         state.lastFocusedEl = null;
@@ -6773,11 +6881,14 @@
         $('#btn-open-menu').setAttribute('aria-expanded', String(id === 'menu-drawer'));
         document.body.style.overflow = 'hidden';
         setBackgroundInert(true);
+        syncMobileBottomNav();
 
         const closeBtn = target.querySelector('[data-close-all]');
         if (closeBtn) {
           setTimeout(() => {
-            if (target.classList.contains('open')) closeBtn.focus({ preventScroll: true });
+            if (target.classList.contains('open') && !target.contains(document.activeElement)) {
+              closeBtn.focus({ preventScroll: true });
+            }
           }, 60);
         }
       }
@@ -6785,6 +6896,13 @@
       /* ===================================================================
          PRODUCT DETAILS MODAL + GALLERY + SWIPE
       =================================================================== */
+      let activeDetailQtySync = null;
+
+      function getVariantCartQty(productId, variant) {
+        const entry = state.cart.find((item) => item.id === productId && item.variant === variant);
+        return entry ? entry.qty : 0;
+      }
+
       function getDetailPromoNoteText() {
         return isPromoExpired()
           ? `Official 2-year warranty in Georgia · Promo code ${PROMO_CODE_VALID} expired on ${formatPromoExpiryLabel()}.`
@@ -6866,6 +6984,7 @@
                 <button type="button" class="btn btn-primary" id="detail-add-btn" style="flex:1;">${ICONS.bag}<span>Add to Cart</span></button>
                 <button type="button" class="btn btn-outline" id="detail-wish-btn" aria-pressed="${inWish}" aria-label="${inWish ? 'Remove from wishlist' : 'Save to wishlist'}: ${esc(p.name)} (${esc(state.detailVariant)})">${ICONS.heart}<span>${inWish ? 'Saved' : 'Save'}</span></button>
               </div>
+              <p id="detail-cart-allowance" style="font-size:12px;color:var(--text-muted);margin-top:-6px;" hidden></p>
 
               <div>
                 <span class="filter-label" style="margin-top:8px;margin-bottom:8px;">Technical Specifications</span>
@@ -6919,27 +7038,66 @@
           wb.innerHTML = `${ICONS.heart}<span>${active ? 'Saved' : 'Save'}</span>`;
         };
 
+        const syncDetailQtyUI = () => {
+          const dec = $('#detail-qty-dec');
+          const inc = $('#detail-qty-inc');
+          const valEl = $('#detail-qty-val');
+          const allowanceEl = $('#detail-cart-allowance');
+          const addBtn = $('#detail-add-btn');
+          if (!dec || !inc || !valEl) return;
+
+          const inCart = getVariantCartQty(p.id, state.detailVariant);
+          const remaining = Math.max(0, MAX_ITEM_QTY - inCart);
+          const maxSelectable = Math.max(1, remaining);
+          state.detailQty = Math.min(Math.max(1, state.detailQty), maxSelectable);
+
+          valEl.textContent = state.detailQty;
+          const atMin = state.detailQty <= 1;
+          const atMax = remaining === 0 || state.detailQty >= maxSelectable;
+          dec.disabled = atMin;
+          dec.setAttribute('aria-disabled', String(atMin));
+          inc.disabled = atMax;
+          inc.setAttribute('aria-disabled', String(atMax));
+          inc.setAttribute(
+            'aria-label',
+            remaining === 0
+              ? `Maximum quantity of ${MAX_ITEM_QTY} already in cart`
+              : atMax
+                ? `Maximum selectable quantity (${maxSelectable}) reached`
+                : 'Increase quantity'
+          );
+          if (allowanceEl) {
+            if (inCart > 0) {
+              allowanceEl.hidden = false;
+              allowanceEl.textContent = remaining === 0
+                ? `${inCart} already in your cart — limit of ${MAX_ITEM_QTY} per variant reached.`
+                : `${inCart} already in your cart — you can add up to ${remaining} more.`;
+            } else {
+              allowanceEl.hidden = true;
+              allowanceEl.textContent = '';
+            }
+          }
+          if (addBtn) {
+            addBtn.setAttribute(
+              'aria-label',
+              remaining === 0
+                ? `Limit of ${MAX_ITEM_QTY} already in cart for ${p.name} (${state.detailVariant})`
+                : `Add ${state.detailQty} × ${p.name} (${state.detailVariant}) to cart`
+            );
+          }
+        };
+        activeDetailQtySync = syncDetailQtyUI;
+
         $$('[data-select-variant]').forEach((vb) => {
           vb.addEventListener('click', () => {
             state.detailVariant = vb.dataset.selectVariant;
             $('#detail-variant-label').textContent = state.detailVariant;
             $$('[data-select-variant]').forEach((x) => x.classList.toggle('active', x === vb));
             syncDetailWishUI();
+            syncDetailQtyUI();
           });
         });
 
-        const syncDetailQtyUI = () => {
-          const dec = $('#detail-qty-dec');
-          const inc = $('#detail-qty-inc');
-          $('#detail-qty-val').textContent = state.detailQty;
-          const atMin = state.detailQty <= 1;
-          const atMax = state.detailQty >= MAX_ITEM_QTY;
-          dec.disabled = atMin;
-          dec.setAttribute('aria-disabled', String(atMin));
-          inc.disabled = atMax;
-          inc.setAttribute('aria-disabled', String(atMax));
-          inc.setAttribute('aria-label', atMax ? `Maximum quantity of ${MAX_ITEM_QTY} reached` : 'Increase quantity');
-        };
         syncDetailQtyUI();
 
         $('#detail-qty-dec').addEventListener('click', () => {
@@ -6947,19 +7105,33 @@
           syncDetailQtyUI();
         });
         $('#detail-qty-inc').addEventListener('click', () => {
-          if (state.detailQty >= MAX_ITEM_QTY) {
-            showToast(`Maximum quantity of ${MAX_ITEM_QTY} per variant reached`, 'warning');
+          const inCart = getVariantCartQty(p.id, state.detailVariant);
+          const remaining = Math.max(0, MAX_ITEM_QTY - inCart);
+          if (remaining === 0) {
+            showToast(`Maximum quantity of ${MAX_ITEM_QTY} per variant already in cart`, 'warning');
+            syncDetailQtyUI();
             return;
           }
-          state.detailQty = Math.min(MAX_ITEM_QTY, state.detailQty + 1);
+          if (state.detailQty >= remaining) {
+            showToast(`You can add up to ${remaining} more (${inCart} already in cart)`, 'warning');
+            syncDetailQtyUI();
+            return;
+          }
+          state.detailQty = Math.min(remaining, state.detailQty + 1);
           syncDetailQtyUI();
-          if (state.detailQty === MAX_ITEM_QTY) {
-            showToast(`Maximum quantity of ${MAX_ITEM_QTY} per variant selected`, 'warning');
+          if (state.detailQty === remaining) {
+            showToast(
+              inCart > 0
+                ? `Maximum remaining quantity (${remaining}) selected`
+                : `Maximum quantity of ${MAX_ITEM_QTY} per variant selected`,
+              'warning'
+            );
           }
         });
         $('#detail-add-btn').addEventListener('click', () => {
-          addToCart(p.id, state.detailQty, state.detailVariant);
-          openOverlay('cart-drawer');
+          const res = addToCart(p.id, state.detailQty, state.detailVariant);
+          syncDetailQtyUI();
+          if (res && res.ok) openOverlay('cart-drawer');
         });
         $('#detail-wish-btn').addEventListener('click', () => toggleWishlist(p.id, state.detailVariant));
 
@@ -6985,7 +7157,7 @@
         if (isPromoExpired()) {
           return `Seasonal promo code <strong>${PROMO_CODE_VALID}</strong> expired on ${esc(formatPromoExpiryLabel())}.`;
         }
-        return `Tip: Close checkout and apply code <strong>${PROMO_CODE_VALID}</strong> in your cart for ${PROMO_DISCOUNT_PCT}% off.`;
+        return `Have promo code <strong>${PROMO_CODE_VALID}</strong>? <button type="button" id="co-apply-promo-btn" data-checkout-apply-promo style="color:var(--accent);font-weight:600;text-decoration:underline;">Apply ${PROMO_DISCOUNT_PCT}% off</button>`;
       }
 
       function buildCheckoutSummaryItemsHTML() {
@@ -7261,18 +7433,18 @@
               <div class="form-grid-2">
                 <div class="form-field">
                   <label for="co-name" class="form-label">Full Name *</label>
-                  <input type="text" id="co-name" class="field-input" placeholder="Giorgi Beridze" aria-invalid="false" aria-describedby="err-name" required />
+                  <input type="text" id="co-name" class="field-input" value="${esc(state.checkoutDraft.name)}" placeholder="Giorgi Beridze" aria-invalid="false" aria-describedby="err-name" required />
                   <span class="field-error" id="err-name" role="alert"></span>
                 </div>
                 <div class="form-field">
                   <label for="co-phone" class="form-label">Phone Number *</label>
-                  <input type="tel" id="co-phone" class="field-input" placeholder="+995 599 12 34 56" aria-invalid="false" aria-describedby="err-phone" required />
+                  <input type="tel" id="co-phone" class="field-input" value="${esc(state.checkoutDraft.phone)}" placeholder="+995 599 12 34 56" aria-invalid="false" aria-describedby="err-phone" required />
                   <span class="field-error" id="err-phone" role="alert"></span>
                 </div>
               </div>
               <div class="form-field">
                 <label for="co-email" class="form-label">Email Address *</label>
-                <input type="email" id="co-email" class="field-input" placeholder="name@domain.ge" aria-invalid="false" aria-describedby="err-email" required />
+                <input type="email" id="co-email" class="field-input" value="${esc(state.checkoutDraft.email)}" placeholder="name@domain.ge" aria-invalid="false" aria-describedby="err-email" required />
                 <span class="field-error" id="err-email" role="alert"></span>
               </div>
               <div class="form-grid-2">
@@ -7282,7 +7454,7 @@
                 </div>
                 <div class="form-field">
                   <label for="co-address" class="form-label">Street Address *</label>
-                  <input type="text" id="co-address" class="field-input" placeholder="Chavchavadze Ave 24, Apt 8" aria-invalid="false" aria-describedby="err-address" required />
+                  <input type="text" id="co-address" class="field-input" value="${esc(state.checkoutDraft.address)}" placeholder="Chavchavadze Ave 24, Apt 8" aria-invalid="false" aria-describedby="err-address" required />
                   <span class="field-error" id="err-address" role="alert"></span>
                 </div>
               </div>
@@ -7423,6 +7595,19 @@
           const el = document.getElementById(inputId);
           if (el) el.addEventListener('input', () => setErr(inputId, errId, ''));
         });
+        [
+          ['co-name', 'name'],
+          ['co-phone', 'phone'],
+          ['co-email', 'email'],
+          ['co-address', 'address']
+        ].forEach(([inputId, draftKey]) => {
+          const el = document.getElementById(inputId);
+          if (el) {
+            el.addEventListener('input', () => {
+              state.checkoutDraft[draftKey] = el.value;
+            });
+          }
+        });
 
         const cardInput = $('#co-card');
         cardInput.addEventListener('input', () => {
@@ -7512,6 +7697,7 @@
           // Clear cart cleanly after simulated purchase
           state.cart = [];
           state.promo = null;
+          state.checkoutDraft = { name: '', phone: '', email: '', address: '' };
           persistCart();
           persistPromo();
           updateBadges();
@@ -7682,19 +7868,21 @@
         const matches = getFilteredProducts(trimmed);
         if (matches.length === 0) {
           const filterNote = getActiveFilterSummary();
-          dd.innerHTML = `<div class="search-empty">No devices match "<strong>${esc(trimmed)}</strong>"${esc(filterNote)}</div>`;
+          dd.innerHTML = `<div id="search-listbox" role="listbox" aria-label="Live search results" hidden></div><div class="search-empty" role="status">No devices match "<strong>${esc(trimmed)}</strong>"${esc(filterNote)}</div>`;
         } else {
           dd.innerHTML = `
-            ${matches.slice(0, 6).map((p, i) => `
-              <button type="button" id="search-opt-${i}" class="search-result-item" role="option" aria-selected="false" data-search-pick="${esc(p.id)}">
-                <img class="search-result-thumb" src="${esc(p.images[0])}" alt="" data-fallback-cat="${esc(p.category)}" data-fallback-label="${esc(p.name)}" />
-                <span class="search-result-info">
-                  <span class="search-result-name" style="display:block;">${esc(p.name)}</span>
-                  <span class="search-result-meta">${esc(p.brand)} · ${esc(p.category)}</span>
-                </span>
-                <span class="search-result-price tabular">${formatGEL(p.price)}</span>
-              </button>
-            `).join('')}
+            <div id="search-listbox" role="listbox" aria-label="Live search results">
+              ${matches.slice(0, 6).map((p, i) => `
+                <button type="button" id="search-opt-${i}" class="search-result-item" role="option" aria-selected="false" data-search-pick="${esc(p.id)}">
+                  <img class="search-result-thumb" src="${esc(p.images[0])}" alt="" loading="lazy" decoding="async" data-fallback-cat="${esc(p.category)}" data-fallback-label="${esc(p.name)}" />
+                  <span class="search-result-info">
+                    <span class="search-result-name" style="display:block;">${esc(p.name)}</span>
+                    <span class="search-result-meta">${esc(p.brand)} · ${esc(p.category)}</span>
+                  </span>
+                  <span class="search-result-price tabular">${formatGEL(p.price)}</span>
+                </button>
+              `).join('')}
+            </div>
             <button type="button" class="search-footer-btn" id="search-view-all">View all ${matches.length} result${matches.length === 1 ? '' : 's'} in catalog →</button>
           `;
         }
@@ -7727,7 +7915,7 @@
         container.innerHTML = `
           ${matches.slice(0, 7).map((p) => `
             <button type="button" class="search-result-item" data-search-pick="${esc(p.id)}">
-              <img class="search-result-thumb" src="${esc(p.images[0])}" alt="" data-fallback-cat="${esc(p.category)}" data-fallback-label="${esc(p.name)}" />
+              <img class="search-result-thumb" src="${esc(p.images[0])}" alt="" loading="lazy" decoding="async" data-fallback-cat="${esc(p.category)}" data-fallback-label="${esc(p.name)}" />
               <span class="search-result-info">
                 <span class="search-result-name" style="display:block;">${esc(p.name)}</span>
                 <span class="search-result-meta">${esc(p.brand)} · ${esc(p.category)}</span>
@@ -7768,6 +7956,7 @@
           const active = i === state.heroIndex;
           d.classList.remove('active');
           d.setAttribute('aria-selected', String(active));
+          d.setAttribute('tabindex', active ? '0' : '-1');
           if (active) {
             void d.offsetWidth; // restart progress bar animation cleanly
             d.classList.add('active');
@@ -7800,10 +7989,18 @@
         }
       }, { passive: true });
 
-      heroSection.addEventListener('mouseenter', () => heroSection.classList.add('paused'));
-      heroSection.addEventListener('mouseleave', () => heroSection.classList.remove('paused'));
-      heroSection.addEventListener('focusin', () => heroSection.classList.add('paused'));
-      heroSection.addEventListener('focusout', () => heroSection.classList.remove('paused'));
+      let heroHovered = false;
+      let heroFocused = false;
+      const syncHeroPause = () => {
+        heroSection.classList.toggle('paused', heroHovered || heroFocused);
+      };
+      heroSection.addEventListener('mouseenter', () => { heroHovered = true; syncHeroPause(); });
+      heroSection.addEventListener('mouseleave', () => { heroHovered = false; syncHeroPause(); });
+      heroSection.addEventListener('focusin', () => { heroFocused = true; syncHeroPause(); });
+      heroSection.addEventListener('focusout', (e) => {
+        heroFocused = Boolean(e.relatedTarget && heroSection.contains(e.relatedTarget));
+        syncHeroPause();
+      });
 
       /* ===================================================================
          SPECIAL OFFER COUNTDOWN (Finite configurable expiration)
@@ -8002,6 +8199,7 @@
       const header = $('#site-header');
       window.addEventListener('scroll', () => {
         header.classList.toggle('scrolled', window.scrollY > 12);
+        syncMobileBottomNav();
       }, { passive: true });
 
       // Theme toggles
@@ -8027,6 +8225,7 @@
           bar.setAttribute('inert', '');
         }
         $('#btn-mobile-search').setAttribute('aria-expanded', String(open));
+        syncMobileBottomNav();
         if (open) {
           renderMobileSearchResults(state.search);
           setTimeout(() => {
@@ -8125,7 +8324,60 @@
       // Hero controls
       $('#hero-prev').addEventListener('click', () => goToSlide(state.heroIndex - 1));
       $('#hero-next').addEventListener('click', () => goToSlide(state.heroIndex + 1));
-      heroDots.forEach((dot) => dot.addEventListener('click', () => goToSlide(Number(dot.dataset.slide))));
+      heroDots.forEach((dot, idx) => {
+        dot.addEventListener('click', () => goToSlide(Number(dot.dataset.slide)));
+        dot.addEventListener('keydown', (e) => {
+          let nextIdx = -1;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+            nextIdx = (idx + 1) % heroDots.length;
+          } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+            nextIdx = (idx - 1 + heroDots.length) % heroDots.length;
+          } else if (e.key === 'Home') {
+            nextIdx = 0;
+          } else if (e.key === 'End') {
+            nextIdx = heroDots.length - 1;
+          }
+          if (nextIdx >= 0) {
+            e.preventDefault();
+            goToSlide(nextIdx);
+            const targetDot = heroDots[state.heroIndex];
+            if (targetDot && typeof targetDot.focus === 'function') {
+              targetDot.focus({ preventScroll: true });
+            }
+          }
+        });
+      });
+
+      const catalogTabsEl = $('#catalog-tabs');
+      if (catalogTabsEl) {
+        catalogTabsEl.addEventListener('keydown', (e) => {
+          const tab = e.target.closest('.cat-tab[role="tab"]');
+          if (!tab) return;
+          const tabs = $$('.cat-tab[role="tab"]', catalogTabsEl);
+          const idx = tabs.indexOf(tab);
+          if (idx < 0 || !tabs.length) return;
+          let nextIdx = -1;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+            nextIdx = (idx + 1) % tabs.length;
+          } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+            nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          } else if (e.key === 'Home') {
+            nextIdx = 0;
+          } else if (e.key === 'End') {
+            nextIdx = tabs.length - 1;
+          }
+          if (nextIdx >= 0) {
+            e.preventDefault();
+            const nextCatId = tabs[nextIdx].dataset.selectCat;
+            selectCategory(nextCatId, false);
+            const focusTarget = $(`.cat-tab[data-select-cat="${nextCatId}"]`, catalogTabsEl);
+            if (focusTarget) {
+              if (typeof focusTarget.focus === 'function') focusTarget.focus({ preventScroll: true });
+              if (typeof focusTarget.scrollIntoView === 'function') focusTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            }
+          }
+        });
+      }
 
       // Price sliders sync
       const bindRangePair = (minEl, maxEl) => {
@@ -8150,18 +8402,22 @@
       bindRangePair($('#mob-range-min'), $('#mob-range-max'));
 
       // Sort & filter resets
-      $('#sort-select').addEventListener('change', (e) => {
+      const handleSortChange = (e) => {
         state.sort = e.target.value;
+        syncSortSelects();
         renderCatalog();
         syncSearchViews(false);
-      });
+      };
+      $('#sort-select').addEventListener('change', handleSortChange);
+      const mobSortSelect = $('#mob-sort-select');
+      if (mobSortSelect) mobSortSelect.addEventListener('change', handleSortChange);
       $('#desktop-filter-reset').addEventListener('click', resetFilters);
       $('#mob-filter-reset').addEventListener('click', resetFilters);
 
       // Best sellers quick sort link
       $('#bestsellers-sort-btn').addEventListener('click', () => {
         state.sort = 'rating';
-        $('#sort-select').value = 'rating';
+        syncSortSelects();
         renderCatalog();
         syncSearchViews(false);
         $('#catalog').scrollIntoView({ behavior: 'smooth' });
@@ -8315,6 +8571,23 @@
           removeCartItem(Number(target.dataset.cartRemove));
           return;
         }
+        if (target.hasAttribute('data-checkout-apply-promo')) {
+          if (isPromoExpired()) {
+            syncPromoExpirationUI();
+            showToast(`Promo code ${PROMO_CODE_VALID} has expired`, 'warning');
+            return;
+          }
+          state.promo = PROMO_CODE_VALID;
+          persistPromo();
+          renderCartDrawer();
+          syncCheckoutTotalsIfOpen();
+          if (getActiveOverlayId() === 'checkout-modal') {
+            const submitBtn = $('#co-submit-btn');
+            if (submitBtn && typeof submitBtn.focus === 'function') submitBtn.focus({ preventScroll: true });
+          }
+          showToast(`Promo code ${PROMO_CODE_VALID} applied — ${PROMO_DISCOUNT_PCT}% off!`, 'success');
+          return;
+        }
         if (target.hasAttribute('data-clear-cat')) {
           selectCategory('all');
           return;
@@ -8344,14 +8617,16 @@
         // Mobile bottom navigation
         if (target.dataset.mobNav) {
           const action = target.dataset.mobNav;
-          $$('.mob-nav-btn').forEach((b) => b.classList.toggle('active', b === target));
           if (action === 'home') {
             toggleMobileSearch(false);
+            syncMobileBottomNav('home');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           } else if (action === 'search') {
             toggleMobileSearch(true);
+            syncMobileBottomNav();
           } else if (action === 'catalog') {
             toggleMobileSearch(false);
+            syncMobileBottomNav('catalog');
             $('#catalog').scrollIntoView({ behavior: 'smooth' });
           } else if (action === 'wishlist') {
             toggleMobileSearch(false);
@@ -8456,6 +8731,9 @@
           updateBadges();
           renderCartDrawer();
           syncCheckoutTotalsIfOpen();
+          if (getActiveOverlayId() === 'product-modal' && typeof activeDetailQtySync === 'function') {
+            activeDetailQtySync();
+          }
           return;
         }
         if (key === 'nova_wishlist') {
